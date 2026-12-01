@@ -15,7 +15,7 @@ $run = Join-Path $env:USERPROFILE "Dev\pocket-sanmarkkam-run"
 
 # One-way mirror Drive -> run folder. node_modules, build output and git
 # history stay where they are. /MIR deletes files removed on the Drive side.
-robocopy $src $run /MIR /XD node_modules .next .git /XF tsconfig.tsbuildinfo .env.local /NFL /NDL /NJH /NJS /NP | Out-Null
+robocopy $src $run /MIR /XD node_modules .next .git out /XF tsconfig.tsbuildinfo .env.local /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "Copy to $run failed (robocopy code $LASTEXITCODE)" }
 
 Set-Location $run
@@ -35,5 +35,11 @@ switch ($Mode) {
   "dev"   { npm run dev }
   "build" { npm run build }
   "start" { npm run build; if ($LASTEXITCODE -eq 0) { npm run start } }
-  default { throw "Unknown mode '$Mode' (use dev, build or start)" }
+  "native" {
+    $env:NATIVE_BUILD = "1"
+    npm run build
+    if ($LASTEXITCODE -eq 0) { npx cap sync ios }
+    Remove-Item Env:NATIVE_BUILD
+  }
+  default { throw "Unknown mode '$Mode' (use dev, build, start or native)" }
 }

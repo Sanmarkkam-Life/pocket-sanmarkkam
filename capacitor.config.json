@@ -1,0 +1,22 @@
+{
+  "appId": "org.sanmarkkamlife.pocket",
+  "appName": "Pocket Sanmarkkam",
+  "webDir": "out",
+  "ios": {
+    "contentInset": "never",
+    "scheme": "Pocket Sanmarkkam",
+    "backgroundColor": "#faf6ec"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "launchShowDuration": 3000,
+      "backgroundColor": "#faf6ec",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "overlaysWebView": true,
+      "style": "LIGHT"
+    }
+  }
+}

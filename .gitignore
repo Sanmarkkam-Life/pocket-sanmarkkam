@@ -24,3 +24,12 @@ npm-debug.log*
 /REVIEW-CHECKLIST.md
 /.claude/
 /website/
+
+# phone app: static export (made by NATIVE_BUILD=1) and Xcode build output
+/ios/App/App/public
+/ios/App/App/capacitor.config.json
+/ios/App/App/config.xml
+/ios/App/build
+/ios/App/Pods
+/ios/DerivedData
+/APP-STORE-LISTING.md

@@ -6,6 +6,7 @@ import Icon from "@/components/Icon";
 import { catalog, loadDaily, passageHref, verseOfTheDay } from "@/lib/data";
 import { usePrefs } from "@/lib/prefs";
 import { shareText } from "@/lib/share";
+import { shareBase } from "@/lib/native";
 import { type LastRead, lastReadHref, loadLastRead } from "@/lib/lastRead";
 import { FEEDBACK_URL } from "@/lib/links";
 import JourneyCard from "@/components/JourneyCard";
@@ -25,7 +26,7 @@ export default function Home() {
 
   const share = async () => {
     if (!verse) return;
-    const r = await shareText("Verse of the day", `“${verse.translation}”\n— Vallalar (Ramalinga Adigal), ${verse.ref}`, `${window.location.origin}${passageHref(verse.book, verse.id)}`);
+    const r = await shareText("Verse of the day", `“${verse.translation}”\n— Vallalar (Ramalinga Adigal), ${verse.ref}`, `${shareBase()}${passageHref(verse.book, verse.id)}`);
     if (r === "copied") {
       setToast("Copied to share");
       setTimeout(() => setToast(""), 1800);

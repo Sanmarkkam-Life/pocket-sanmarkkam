@@ -41,7 +41,7 @@ py scripts\export_books.py            # refresh book data (in the Drive folder)
 ## KarunAI and giving (22 Nov 2026)
 - `/karunai` (`app/karunai/page.tsx`, `lib/karunai.ts`) posts the conversation to the website's KarunAI (`admin-ajax.php?action=karunai_chat`, WPCode snippet 4362) as text/plain. The snippet allows the app's origin through `allowed_http_origins` (line added 22 Nov with the user's OK; Drive copy `14 KarunAI\karunai-server-snippet.php` updated, old copy `.2026-11-22-before-app-cors.php.bak`). **Only https://pocket-sanmarkkam.vercel.app is allowed**: localhost cannot test KarunAI, and a new domain must be added to that filter.
 - Limits: the server's 60/hour per visitor and 500/day for everyone (shared with the website), plus 10 questions a day per phone in the app (same as the website page). Cost as the website: about 1.5 to 2 US cents a question.
-- KarunAI's own book collection still includes the Book V and VI drafts (managed in `14 KarunAI`), so answers can quote drafts.
+- KarunAI's own book collection (managed in `14 KarunAI`) uses the published Edition 1.0 of Books V and VI, like the rest of Thiru Arutpa (checked 1 Dec 2026).
 - Giving: `components/DonatePanel.tsx` + `lib/giving.ts`, ported from TamiLearn: Donorbox campaign `sanmarkkam-en-monthly` inside the app, `utm_source=pocket-sanmarkkam`. No payment code in the app.
 
 ## Smaller features (22 Nov 2026)
@@ -67,3 +67,12 @@ py scripts\export_books.py            # refresh book data (in the Drive folder)
 un-local.ps1 build`, commit, `git push` (Vercel builds in about 1 minute). Re-export books first if they changed.
 - Not done: community test with 5 people (PLAN step 5). Italian: wait until the English app is finished (user, 22 Nov); no Italian menu or page for now. Chanted Agaval versions: waiting for the user's links.
 - Review checklist for the user: `REVIEW-CHECKLIST.md`.
+
+## App Store (iPhone app, started 1 Dec 2026)
+- Capacitor 9 wraps a **static export** of the same code: `NATIVE_BUILD=1` → `output: 'export'` in `out/` (`next.config.mjs`); the Vercel build is unchanged. `.\scripts\run-local.ps1 native` builds it and runs `cap sync ios` in the run folder. The iOS project `ios/` is committed; `ios/App/App/public` is generated.
+- `lib/native.ts`: `IS_NATIVE`, shared links always use https://pocket-sanmarkkam.vercel.app, native share sheet, status bar follows the theme, splash hides on start. No service worker in the app (books are already inside it).
+- `ios/App/App/CapacitorView.swift` has `PocketRouter`: `/read` → `read.html` (Capacitor's default would serve the home page on a full load).
+- Giving in the app opens Donorbox **in Safari** (Apple 3.2.2: only Apple-approved nonprofits may take donations inside an app).
+- Bundle id `org.sanmarkkamlife.pocket`, iPhone only, display name "Sanmarkkam". Icon/splash made from the 512 maskable icon and the 300 px brand logo: a sharper master would help.
+- Built and signed on **Codemagic** (`codemagic.yaml`, manual start, uploads to TestFlight). The App Store Connect API key lives only in Codemagic, never here. Store text: `APP-STORE-LISTING.md` (not in git).
+- KarunAI in the app needs the website to allow `capacitor://localhost` (14 KarunAI session).

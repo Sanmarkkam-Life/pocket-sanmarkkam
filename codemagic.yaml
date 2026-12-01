@@ -1,0 +1,52 @@
+# Codemagic builds the iPhone app (no Mac needed) and uploads it to TestFlight.
+# Setup, once, in Codemagic (codemagic.io, signed in with the Sanmarkkam-Life GitHub account):
+#   Team settings → Team integrations → Developer Portal → Manage keys → add the App Store
+#   Connect API key (Admin or App Manager role) under the name below, exactly.
+# Codemagic then creates the signing certificate and the App Store profile by itself.
+# Start a build: Codemagic → pocket-sanmarkkam → Start new build → workflow "ios-testflight".
+# Free plan: about 500 macOS minutes a month; one build takes roughly 8 to 12 minutes.
+
+workflows:
+  ios-testflight:
+    name: iOS → TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    integrations:
+      app_store_connect: Sanmarkkam Life App Store Connect
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: org.sanmarkkamlife.pocket
+      node: 22
+      xcode: latest
+      vars:
+        NATIVE_BUILD: "1"
+    # No "triggering" section: builds start only by hand, to keep the free minutes for real releases.
+    scripts:
+      - name: Install
+        script: npm ci
+      - name: Build the static app (out/)
+        script: npm run build
+      - name: Copy into the iOS project
+        script: npx cap sync ios
+      - name: Signing profiles
+        script: xcode-project use-profiles
+      - name: Build number (Codemagic's build counter)
+        script: |
+          # TestFlight needs a new, higher build number for every upload.
+          sed -i '' -E "s/CURRENT_PROJECT_VERSION = [0-9]+;/CURRENT_PROJECT_VERSION = ${BUILD_NUMBER};/g" ios/App/App.xcodeproj/project.pbxproj
+          grep -m1 CURRENT_PROJECT_VERSION ios/App/App.xcodeproj/project.pbxproj
+      - name: Build the signed app (.ipa)
+        script: |
+          xcode-project build-ipa \
+            --project "ios/App/App.xcodeproj" \
+            --scheme "App"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        # Submitting for App Review is a separate, manual step (the user decides).
+        submit_to_app_store: false

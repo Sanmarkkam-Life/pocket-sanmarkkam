@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import { IS_NATIVE, openExternal } from "@/lib/native";
 import { AMOUNT_OPTIONS, DEFAULT_AMOUNT, DEFAULT_INTERVAL, donorboxUrl, parseCustomAmount, type Interval } from "@/lib/giving";
 
 /**
@@ -102,11 +103,15 @@ export default function DonatePanel({ open, placement, onClose }: { open: boolea
             <p className="min-h-[2.5rem] rounded-2xl bg-gold-soft px-4 py-2.5 text-sm leading-snug">
               {selected ? `${selected.label}: ${selected.impact}` : "Every gift counts, even €1, and is received with the same gratitude."}
             </p>
-            <button type="button" disabled={amount === null} onClick={() => setStep("pay")} className="btn-gold min-h-[52px] w-full text-lg disabled:opacity-50">
+            <button type="button" disabled={amount === null} onClick={() => {
+                // App Store rule (3.2.2): in the phone app, giving happens in Safari, not inside the app.
+                if (IS_NATIVE) return openExternal(donorboxUrl({ amount: amount ?? DEFAULT_AMOUNT, interval, placement, embed: false }));
+                setStep("pay");
+              }} className="btn-gold min-h-[52px] w-full text-lg disabled:opacity-50">
               {amount === null ? "Choose an amount" : `Donate €${amount}${monthly ? " monthly" : ""}`}
             </button>
             <p className="text-center text-xs leading-relaxed text-muted">
-              Card · Apple Pay · Google Pay · PayPal. Secure form by Donorbox, official receipt by email.{monthly ? " Cancel monthly giving anytime." : ""}
+              Card · Apple Pay · Google Pay · PayPal. Secure form by Donorbox{IS_NATIVE ? ", opens in Safari" : ""}, official receipt by email.{monthly ? " Cancel monthly giving anytime." : ""}
             </p>
           </div>
         ) : (

@@ -1,5 +1,6 @@
 "use client";
 
+import { nativeStartup } from "./native";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 // Settings and bookmarks live only on this phone (localStorage). No accounts.
@@ -68,6 +69,7 @@ export function applyTheme(theme: Theme) {
   document.documentElement.classList.toggle("dark", dark);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", dark ? "#14141a" : "#faf6ec");
+  void nativeStartup(dark);
 }
 
 export function PrefsProvider({ children }: { children: React.ReactNode }) {

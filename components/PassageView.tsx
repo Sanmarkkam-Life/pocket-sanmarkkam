@@ -6,6 +6,7 @@ import Icon from "./Icon";
 import { usePrefs } from "@/lib/prefs";
 import { passageHref, stripTags } from "@/lib/data";
 import { shareText } from "@/lib/share";
+import { shareBase } from "@/lib/native";
 import type { Passage } from "@/lib/types";
 
 /** One verse or prose passage, with the layers the reader has switched on. */
@@ -28,7 +29,7 @@ export default function PassageView({ p, bookId, refLabel }: { p: Passage; bookI
   }
 
   const share = async () => {
-    const r = await shareText(refLabel, `“${plainTranslation}”\n— Vallalar (Ramalinga Adigal), ${refLabel}`, `${window.location.origin}${passageHref(bookId, p.id)}`);
+    const r = await shareText(refLabel, `“${plainTranslation}”\n— Vallalar (Ramalinga Adigal), ${refLabel}`, `${shareBase()}${passageHref(bookId, p.id)}`);
     if (r === "copied") {
       setToast("Copied");
       setTimeout(() => setToast(""), 1600);
