@@ -10,6 +10,7 @@ import { shareBase } from "@/lib/native";
 import { type LastRead, lastReadHref, loadLastRead } from "@/lib/lastRead";
 import { FEEDBACK_URL } from "@/lib/links";
 import JourneyCard from "@/components/JourneyCard";
+import RateCard from "@/components/RateCard";
 import type { DailyVerse } from "@/lib/types";
 
 export default function Home() {
@@ -90,6 +91,7 @@ export default function Home() {
       </section>
 
       <JourneyCard />
+      <RateCard />
 
       {last && (
         <Link href={lastReadHref(last)} className="card mt-4 flex items-center gap-4 p-4 text-ink no-underline">
