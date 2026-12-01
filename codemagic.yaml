@@ -17,7 +17,7 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: org.sanmarkkamlife.pocket
-      node: 22
+      node: 24
       xcode: latest
       vars:
         NATIVE_BUILD: "1"
@@ -62,7 +62,7 @@ workflows:
       groups:
         # Holds GCLOUD_SERVICE_ACCOUNT_CREDENTIALS (the Play Console service-account JSON), set in Codemagic only.
         - google_play
-      node: 22
+      node: 24
       java: 21
       vars:
         NATIVE_BUILD: "1"
