@@ -15,7 +15,8 @@ const tabs = [
 ];
 
 export default function BottomNav() {
-  const path = usePathname() || "/";
+  // The Android app loads pages as /read.html (see androidPathFix in app/layout.tsx).
+  const path = (usePathname() || "/").replace(/\.html$/, "") || "/";
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card/95 backdrop-blur" style={{ paddingBottom: "env(safe-area-inset-bottom)" }} aria-label="Main">
       <ul className="mx-auto flex max-w-2xl">

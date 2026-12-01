@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sanmarkkam</string>
+    <string name="title_activity_main">Pocket Sanmarkkam</string>
+    <string name="package_name">org.sanmarkkamlife.pocket</string>
+    <string name="custom_url_scheme">org.sanmarkkamlife.pocket</string>
+</resources>

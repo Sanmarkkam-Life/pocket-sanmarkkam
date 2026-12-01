@@ -38,7 +38,7 @@ switch ($Mode) {
   "native" {
     $env:NATIVE_BUILD = "1"
     npm run build
-    if ($LASTEXITCODE -eq 0) { npx cap sync ios }
+    if ($LASTEXITCODE -eq 0) { npx cap sync }
     Remove-Item Env:NATIVE_BUILD
   }
   default { throw "Unknown mode '$Mode' (use dev, build, start or native)" }

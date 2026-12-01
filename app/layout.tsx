@@ -5,6 +5,11 @@ import BottomNav from "@/components/BottomNav";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import { PrefsProvider, noFlashScript } from "@/lib/prefs";
 
+// Android app only: Capacitor's local server answers /read with index.html (the home page). Before
+// React starts, move to /read.html, which is the real page in the static export. iOS has its own
+// router for this (ios/App/App/CapacitorView.swift); the website never runs this.
+const androidPathFix = `(function(){var p=location.pathname;if(/Android/.test(navigator.userAgent)&&p!=='/'&&p.indexOf('.')<0){location.replace(p.replace(/\/$/,'')+'.html'+location.search+location.hash);}})();`;
+
 const nunito = localFont({ src: "./fonts/nunito-latin.woff2", weight: "400 800", variable: "--font-nunito", display: "swap" });
 const notoSansTamil = localFont({ src: "./fonts/noto-sans-tamil.woff2", weight: "400 700", variable: "--font-tamil", display: "swap" });
 
@@ -30,6 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${nunito.variable} ${notoSansTamil.variable}`} suppressHydrationWarning>
       <head>
+        {process.env.NEXT_PUBLIC_NATIVE === "1" && <script dangerouslySetInnerHTML={{ __html: androidPathFix }} />}
         <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
       </head>
       <body>
