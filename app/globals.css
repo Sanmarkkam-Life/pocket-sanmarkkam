@@ -10,6 +10,7 @@
   --muted: 112 96 76;
   --line: 230 220 198;
   --gold: 176 124 28;
+  --flame: 196 70 30;
   --gold-soft: 247 236 210;
   --accent: 46 91 62;
   --reading-size: 1.125rem;
@@ -23,6 +24,7 @@
   --muted: 168 158 140;
   --line: 58 56 66;
   --gold: 226 180 92;
+  --flame: 236 120 80;
   --gold-soft: 52 44 30;
   --accent: 138 190 150;
   color-scheme: dark;

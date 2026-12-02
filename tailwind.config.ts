@@ -17,6 +17,7 @@ const config: Config = {
         gold: v("gold"),
         "gold-soft": v("gold-soft"),
         accent: v("accent"),
+        flame: v("flame"),
       },
       fontFamily: {
         ui: ["var(--font-nunito)", "system-ui", "sans-serif"],

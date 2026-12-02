@@ -5,11 +5,13 @@
   "scripts": {
     "export-books": "python scripts/export_books.py",
     "dev": "next dev -p 3001",
+    "prebuild": "node scripts/sync-karunai.mjs check \"../../14 KarunAI/karunai-app\"",
     "build": "next build",
     "start": "next start -p 3001",
     "lint": "next lint"
   },
   "dependencies": {
+    "@capacitor-community/in-app-review": "^8.0.0",
     "@capacitor/android": "^9.0.0",
     "@capacitor/app": "^9.0.2",
     "@capacitor/core": "^9.0.0",
