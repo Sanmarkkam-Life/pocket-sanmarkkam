@@ -32,9 +32,11 @@ export default function KarunaiChat({ app = "karunai", showHeader = true, initia
     setUsed(usedToday());
     setLimit(dailyLimit());
     setConsent(hasConsent());
-    if (initialInput) setInput(initialInput.slice(0, 1500)); // pre-filled, never sent automatically
     nativeStartup();
   }, []);
+  useEffect(() => {
+    if (initialInput) setInput(initialInput.slice(0, 1500)); // pre-filled, never sent automatically
+  }, [initialInput]);
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
