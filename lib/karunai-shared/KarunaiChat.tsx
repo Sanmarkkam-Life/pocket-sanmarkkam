@@ -8,7 +8,7 @@ import { T, detectLang, saveLang, type Lang } from "./i18n";
 
 /** The KarunAI chat screen. Shared by the KarunAI app and Pocket Sanmarkkam: edit it only in
  *  karunai-app/shared/karunai, then run `npm run sync:pocket` there (Pocket's build fails if its copy differs). */
-export default function KarunaiChat({ app = "karunai", showHeader = true }: { app?: string; showHeader?: boolean }) {
+export default function KarunaiChat({ app = "karunai", showHeader = true, initialInput = "" }: { app?: string; showHeader?: boolean; initialInput?: string }) {
   const [lang, setLang] = useState<Lang>("en");
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
@@ -32,6 +32,7 @@ export default function KarunaiChat({ app = "karunai", showHeader = true }: { ap
     setUsed(usedToday());
     setLimit(dailyLimit());
     setConsent(hasConsent());
+    if (initialInput) setInput(initialInput.slice(0, 1500)); // pre-filled, never sent automatically
     nativeStartup();
   }, []);
   useEffect(() => {
