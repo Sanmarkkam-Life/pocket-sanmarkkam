@@ -59,9 +59,9 @@ workflows:
       android_signing:
         # Upload keystore made in Codemagic: Team settings → Code signing identities → Android keystores.
         - pocket_upload_key
-      groups:
-        # Holds GCLOUD_SERVICE_ACCOUNT_CREDENTIALS (the Play Console service-account JSON), set in Codemagic only.
-        - google_play
+#      groups:
+#        # Holds GCLOUD_SERVICE_ACCOUNT_CREDENTIALS (the Play Console service-account JSON), set in Codemagic only.
+#        - google_play
       node: 24
       java: 21
       vars:
@@ -81,9 +81,10 @@ workflows:
           ./gradlew bundleRelease
     artifacts:
       - android/app/build/outputs/bundle/release/*.aab
-    publishing:
-      google_play:
-        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
-        track: internal
-        # Google Play keeps a first release as a draft until the store listing is complete.
-        submit_as_draft: true
+    # Automatic Play upload is off until a Play service account exists (first upload is by hand).
+#    publishing:
+#      google_play:
+#        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+#        track: internal
+#        # Google Play keeps a first release as a draft until the store listing is complete.
+#        submit_as_draft: true
