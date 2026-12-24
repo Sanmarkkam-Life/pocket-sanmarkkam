@@ -7,7 +7,7 @@ export const T = {
     welcome: "Welcome",
     intro:
       "KarunAI is a free guide to the teachings of Vallalar (Ramalinga Adigal). It answers from our own translations of his writings and names the book it draws from. Ask in any language.",
-    purpose: "KarunAI exists to help every soul reach Vallalar's wisdom, and in the end to make itself unnecessary.",
+    purpose: "KarunAI exists to help every soul reach Vallalar's wisdom, until that soul no longer needs KarunAI.",
     try: "Try asking",
     starters: [
       "Who was Vallalar?",
@@ -56,7 +56,7 @@ export const T = {
     welcome: "Benvenuto",
     intro:
       "KarunAI è una guida gratuita agli insegnamenti di Vallalar (Ramalinga Adigal). Risponde dalle nostre traduzioni dei suoi scritti e indica il libro da cui attinge. Puoi chiedere in qualsiasi lingua.",
-    purpose: "KarunAI esiste per aiutare ogni anima a raggiungere la saggezza di Vallalar, e alla fine per rendersi inutile.",
+    purpose: "KarunAI esiste per aiutare ogni anima a raggiungere la saggezza di Vallalar, finché non avrà più bisogno di KarunAI.",
     try: "Prova a chiedere",
     starters: [
       "Chi era Vallalar?",

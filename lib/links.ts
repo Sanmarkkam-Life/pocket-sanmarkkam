@@ -50,7 +50,7 @@ export const resources: { group: string; items: { emoji: string; title: string; 
       { emoji: "🛍️", title: "Emporium", text: "Plant-based foods and herbals, offered for a donation.", href: `${SITE}/emporium/` },
       { emoji: "👨‍👩‍👧‍👦", title: "Community and local centers", text: "Meet others who walk the path near you.", href: `${SITE}/community/` },
       { emoji: "🗓️", title: "Events", text: "Gatherings, talks and food service.", href: `${SITE}/events/` },
-      { emoji: "🛣️", title: "The Sanmarkkam Journey", text: "Free letters on Vallalar's teachings, one step at a time, with a free ebook to begin.", href: JOURNEY_URL },
+      { emoji: "🛣️", title: "The Sanmarkkam Journey", text: "Free emails about Vallalar's teachings, one step at a time, with a free ebook to begin.", href: JOURNEY_URL },
     ],
   },
   {

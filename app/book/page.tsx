@@ -54,7 +54,7 @@ function BookContents() {
             </Link>
           )}
           <a href={book.page} target="_blank" rel="noopener" className="btn-line no-underline">
-            PDF and print <Icon name="external" className="h-4 w-4" />
+            PDF and printed book <Icon name="external" className="h-4 w-4" />
           </a>
         </div>
         <p className="mt-2 text-xs text-muted">

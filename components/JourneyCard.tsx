@@ -46,7 +46,7 @@ export default function JourneyCard() {
       </div>
       <h2 className="mt-1 pr-8 font-extrabold">Walk the path with us</h2>
       <p className="reading mt-1 font-read text-[0.95em]">
-        The Sanmarkkam Journey: free letters on Vallalar&apos;s teachings, one step at a time, with a free ebook to begin.
+        The Sanmarkkam Journey: free emails about Vallalar&apos;s teachings, one step at a time, with a free ebook to begin.
       </p>
       <a href={JOURNEY_URL} target="_blank" rel="noopener" className="btn-gold mt-3 no-underline">
         Join the Journey <Icon name="external" className="h-4 w-4" />

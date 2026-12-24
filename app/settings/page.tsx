@@ -62,8 +62,8 @@ export default function Settings() {
         </section>
 
         <section className="card p-5">
-          <h2 className="font-extrabold">What the reader shows</h2>
-          <p className="mb-3 mt-1 text-sm text-muted">The translation is always shown. Switch the other layers on or off; the reader remembers.</p>
+          <h2 className="font-extrabold">What to show on the reading page</h2>
+          <p className="mb-3 mt-1 text-sm text-muted">The translation is always shown. Show or hide the Tamil, the transliteration and the commentary; the app remembers your choice.</p>
           <LayerToggles />
         </section>
 
@@ -101,7 +101,7 @@ export default function Settings() {
             </a>
             , with the book and verse number if you can.
           </p>
-          <p className="mt-2">Books exported {catalogGenerated} · app version 0.1 (preview)</p>
+          <p className="mt-2">Book texts updated on {catalogGenerated} · app version 0.1 (preview)</p>
         </section>
       </main>
     </>
