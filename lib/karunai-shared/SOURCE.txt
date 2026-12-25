@@ -1,2 +1,2 @@
 Copied from karunai-app/shared/karunai. Do not edit here.
-hash 9407d4a5ace7ce6f
+hash f02025ef7e293bda
