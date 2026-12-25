@@ -544,6 +544,12 @@ def main():
                     spread.append(lst.pop(0))
                     del lst[:step - 1]
             i += 1
+        # a new edition must not change which verses are shown: keep the current ones, with their new text
+        now = {(d["book"], d["id"]): d for d in daily}
+        old = OUT / "daily.json"
+        kept = [(d["book"], d["id"]) for d in json.loads(old.read_text(encoding="utf-8"))] if old.exists() else []
+        kept = [k for k in kept if k in now]
+        spread = [now[k] for k in kept] + [d for d in spread if (d["book"], d["id"]) not in set(kept)]
         spread = spread[:366]  # a year of days, balanced across the books
         (OUT / "daily.json").write_text(json.dumps(spread, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         (OUT / "search.json").write_text(json.dumps(search, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

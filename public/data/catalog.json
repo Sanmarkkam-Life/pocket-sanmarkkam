@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28",
+ "generated": "2026-12-25",
  "books": [
   {
    "id": "agaval",
@@ -9,7 +9,7 @@
    "tamilTitle": "அருட்பெருஞ்ஜோதி அகவல்",
    "romanTitle": "Arutperunjothi Agaval",
    "page": "https://sanmarkkamlife.org/arutperunjothi-agaval/",
-   "edition": "Edition 1.0, November 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 798,
    "hasIntro": true,
    "glossary": 73,
@@ -103,7 +103,7 @@
       {
        "id": "11",
        "number": "",
-       "title": "Part 11: Sath, Chith, Ananda",
+       "title": "Part 11: Sat, Chit, Ananda",
        "translit": "",
        "tamil": "",
        "count": 95
@@ -144,7 +144,7 @@
    "tamilTitle": "முதலாம் திருமுறை",
    "romanTitle": "Mudhalaam Thirumurai",
    "page": "https://sanmarkkamlife.org/songs-of-grace-book-one/",
-   "edition": "Edition 1.0, November 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 1867,
    "hasIntro": true,
    "glossary": 95,
@@ -231,7 +231,7 @@
    "tamilTitle": "இரண்டாம் திருமுறை",
    "romanTitle": "Irandaam Thirumurai",
    "page": "https://sanmarkkamlife.org/songs-of-grace-book-two/",
-   "edition": "Edition 1.0, November 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 1281,
    "hasIntro": true,
    "glossary": 103,
@@ -285,7 +285,7 @@
       {
        "id": "6",
        "number": "006",
-       "title": "The Light of Grace's Case",
+       "title": "A Light on the Ways of Divine Grace",
        "translit": "Tiruvaruḷ Vaḻakka Viḷakkam",
        "tamil": "திருவருள் வழக்க விளக்கம்",
        "count": 10
@@ -429,7 +429,7 @@
       {
        "id": "24",
        "number": "024",
-       "title": "The Decad on the Beauty of Lord Thyagar",
+       "title": "Ten Verses on the Beauty of Lord Thyagar",
        "translit": "Tiyāka Vaṇṇap Patikam",
        "tamil": "தியாக வண்ணப் பதிகம்",
        "count": 10
@@ -501,7 +501,7 @@
       {
        "id": "33",
        "number": "033",
-       "title": "Ten on Welcoming",
+       "title": "Ten Verses of Welcome",
        "translit": "Etirkoḷ Pattu",
        "tamil": "எதிர்கொள் பத்து",
        "count": 10
@@ -805,7 +805,7 @@
       {
        "id": "71",
        "number": "071",
-       "title": "The Decad of Divine Grace",
+       "title": "Ten Verses of Divine Grace",
        "translit": "Tiruvaruṭ Patikam",
        "tamil": "திருவருட் பதிகம்",
        "count": 10
@@ -813,7 +813,7 @@
       {
        "id": "72",
        "number": "072",
-       "title": "The Decad of the Divine Offering",
+       "title": "Ten Verses of the Divine Offering",
        "translit": "Pirasātap Patikam",
        "tamil": "பிரசாதப் பதிகம்",
        "count": 10
@@ -821,7 +821,7 @@
       {
        "id": "73",
        "number": "073",
-       "title": "Decad of Prayer",
+       "title": "Ten Verses of Prayer",
        "translit": "Pirārttaṉaip Patikam",
        "tamil": "பிரார்த்தனைப் பதிகம்",
        "count": 10
@@ -829,7 +829,7 @@
       {
        "id": "74",
        "number": "074",
-       "title": "Decad of Refuge",
+       "title": "Ten Verses of Refuge",
        "translit": "Tiruppukaṟ Patikam",
        "tamil": "திருப்புகற் பதிகம்",
        "count": 10
@@ -837,7 +837,7 @@
       {
        "id": "75",
        "number": "075",
-       "title": "The Sacred Decad of the Mind",
+       "title": "Ten Sacred Verses of the Mind",
        "translit": "Sintait Tiruppatikam",
        "tamil": "சிந்தைத் திருப்பதிகம்",
        "count": 10
@@ -845,7 +845,7 @@
       {
        "id": "76",
        "number": "076",
-       "title": "The Sacred Decad on Salvation",
+       "title": "The Sacred Hymn on Salvation",
        "translit": "Uykait Tiruppatikam",
        "tamil": "உய்கைத் திருப்பதிகம்",
        "count": 12
@@ -853,7 +853,7 @@
       {
        "id": "77",
        "number": "077",
-       "title": "The Decad of Bliss",
+       "title": "The Hymn of Bliss",
        "translit": "Āṉantap Patikam",
        "tamil": "ஆனந்தப் பதிகம்",
        "count": 11
@@ -861,7 +861,7 @@
       {
        "id": "78",
        "number": "078",
-       "title": "The Decad on the Divine Form",
+       "title": "Ten Verses on the Divine Form",
        "translit": "Tiruvaṇṇap Patikam",
        "tamil": "திருவண்ணப் பதிகம்",
        "count": 10
@@ -869,7 +869,7 @@
       {
        "id": "79",
        "number": "079",
-       "title": "The Sacred Decad of Praise",
+       "title": "Ten Sacred Verses of Praise",
        "translit": "Pōṟṟit Tiruppatikam",
        "tamil": "போற்றித் திருப்பதிகம்",
        "count": 10
@@ -877,7 +877,7 @@
       {
        "id": "80",
        "number": "080",
-       "title": "The Decad of Appeal",
+       "title": "Ten Verses of Appeal",
        "translit": "Viṇṇappap Patikam",
        "tamil": "விண்ணப்பப் பதிகம்",
        "count": 10
@@ -885,7 +885,7 @@
       {
        "id": "81",
        "number": "081",
-       "title": "The Decad of the Vision",
+       "title": "Ten Verses of the Vision",
        "translit": "Tarisaṉap Patikam",
        "tamil": "தரிசனப் பதிகம்",
        "count": 10
@@ -901,7 +901,7 @@
       {
        "id": "83",
        "number": "083",
-       "title": "An Appeal in Kali Meter",
+       "title": "An Appeal in the Kali Metre (A Tamil Verse Form)",
        "translit": "Kali Viṇṇappam",
        "tamil": "கலி விண்ணப்பம்",
        "count": 10
@@ -917,7 +917,7 @@
       {
        "id": "85",
        "number": "085",
-       "title": "The Decad of Servitude",
+       "title": "Ten Verses of Servitude",
        "translit": "Aṭimaip Patikam",
        "tamil": "அடிமைப் பதிகம்",
        "count": 10
@@ -925,7 +925,7 @@
       {
        "id": "86",
        "number": "086",
-       "title": "The Decad on the Heart",
+       "title": "Verses on the Heart",
        "translit": "Uḷḷap Patikam",
        "tamil": "உள்ளப் பதிகம்",
        "count": 5
@@ -933,7 +933,7 @@
       {
        "id": "87",
        "number": "087",
-       "title": "The Decad of Surrender",
+       "title": "The Hymn of Surrender",
        "translit": "Saraṇap Patikam",
        "tamil": "சரணப் பதிகம்",
        "count": 11
@@ -949,7 +949,7 @@
       {
        "id": "89",
        "number": "089",
-       "title": "Sacred Venbas Sung Singly",
+       "title": "Separate Sacred Verses in the Venba Metre",
        "translit": "Potut Taṉit Tiruveṇpā",
        "tamil": "பொதுத் தனித் திருவெண்பா",
        "count": 13
@@ -989,7 +989,7 @@
       {
        "id": "94",
        "number": "094",
-       "title": "Sacred Viruttams Sung Singly",
+       "title": "Separate Sacred Verses in the Viruttam Metre",
        "translit": "Taṉit Tiruviruttam",
        "tamil": "தனித் திருவிருத்தம்",
        "count": 92
@@ -1037,7 +1037,7 @@
       {
        "id": "100",
        "number": "100",
-       "title": "The Holy Decad on the Mother",
+       "title": "Ten Holy Verses on the Mother",
        "translit": "Ammai Tiruppatikam",
        "tamil": "அம்மை திருப்பதிகம்",
        "count": 10
@@ -1045,7 +1045,7 @@
       {
        "id": "101",
        "number": "101",
-       "title": "The Sacred Decad on the Goddess of Arts",
+       "title": "Sacred Verses on the Goddess of Arts",
        "translit": "Kalaimakaḷār Tiruppatikam",
        "tamil": "கலைமகளார் திருப்பதிகம்",
        "count": 3
@@ -1141,7 +1141,7 @@
       {
        "id": "113",
        "number": "113",
-       "title": "The Heroine's Final Resolve",
+       "title": "The Young Bride’s Final Resolve",
        "translit": "Talaimakaḷiṉ Muṉṉa Muṭipu",
        "tamil": "தலைமகளின் முன்ன முடிபு",
        "count": 10
@@ -1158,7 +1158,7 @@
    "tamilTitle": "மூன்றாம் திருமுறை",
    "romanTitle": "Moondraam Thirumurai",
    "page": "https://sanmarkkamlife.org/songs-of-grace-book-three/",
-   "edition": "Edition 1.0, October 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 235,
    "hasIntro": true,
    "glossary": 51,
@@ -1333,7 +1333,7 @@
    "tamilTitle": "நான்காம் திருமுறை",
    "romanTitle": "Naangaam Thirumurai",
    "page": "https://sanmarkkamlife.org/songs-of-grace-book-four/",
-   "edition": "Edition 1.0, November 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 239,
    "hasIntro": true,
    "glossary": 51,
@@ -1452,7 +1452,7 @@
    "tamilTitle": "ஐந்தாம் திருமுறை",
    "romanTitle": "Aintham Thirumurai",
    "page": "https://sanmarkkamlife.org/songs-of-grace-book-five/",
-   "edition": "Edition 1.0, November 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 916,
    "hasIntro": true,
    "glossary": 73,
@@ -1466,7 +1466,7 @@
       {
        "id": "1",
        "number": "001",
-       "title": "Ten Verses on Siddhi Vinayakar",
+       "title": "Hymn to Siddhi Vinayakar",
        "translit": "Sitti Vināyakar Patikam",
        "tamil": "சித்தி விநாயகர் பதிகம்",
        "count": 13
@@ -1626,7 +1626,7 @@
       {
        "id": "21",
        "number": "021",
-       "title": "Longing to Bear the Sacred Feet",
+       "title": "Longing to Wear the Sacred Feet on My Head",
        "translit": "Tiruvaṭi Sūṭa Viḻaital",
        "tamil": "திருவடி சூட விழைதல்",
        "count": 10
@@ -1914,7 +1914,7 @@
       {
        "id": "57",
        "number": "057",
-       "title": "The Standalone Sacred Garland (General)",
+       "title": "The Unique Sacred Garland (General)",
        "translit": "(Potu) Taṉit Tirumālai",
        "tamil": "(பொது) தனித் திருமாலை",
        "count": 10
@@ -1954,7 +1954,7 @@
       {
        "id": "62",
        "number": "062",
-       "title": "The Decad on the Name of Rama",
+       "title": "Ten Verses on the Name of Rama",
        "translit": "Irāmanāmap Patikam",
        "tamil": "இராமநாமப் பதிகம்",
        "count": 10
@@ -1978,7 +1978,7 @@
       {
        "id": "65",
        "number": "065",
-       "title": "Ten Verses to Vaithiyanathar",
+       "title": "Hymn to Vaithiyanathar",
        "translit": "Vaittiyanātar Patikam",
        "tamil": "வைத்தியநாதர் பதிகம்",
        "count": 12
@@ -1994,7 +1994,7 @@
       {
        "id": "67",
        "number": "067",
-       "title": "The Decad on the Ancient Mountain",
+       "title": "Ten Verses on the Ancient Mountain",
        "translit": "Paḻamalaip Patikam",
        "tamil": "பழமலைப் பதிகம்",
        "count": 10
@@ -2034,7 +2034,7 @@
       {
        "id": "72",
        "number": "072",
-       "title": "Eight Sacred Verses on Sivajnanadesikar of Thiruvothur",
+       "title": "Eight Sacred Verses on Sivagnana Desikan of Thiruvothur",
        "translit": "Tiruvōttūr Sivañāṉatēsikaṉ Tiruchsīr Aṭṭakam",
        "tamil": "திருவோத்தூர் சிவஞானதேசிகன் திருச்சீர் அட்டகம்",
        "count": 4
@@ -2050,7 +2050,7 @@
       {
        "id": "74",
        "number": "074",
-       "title": "Decadal on Kandhar of Singapuri",
+       "title": "Hymn to Kandhar of Singapuri",
        "translit": "Siṅkapurik Kantar Patikam",
        "tamil": "சிங்கபுரிக் கந்தர் பதிகம்",
        "count": 12
@@ -2139,7 +2139,7 @@
    "tamilTitle": "ஆறாம் திருமுறை",
    "romanTitle": "Aaram Thirumurai",
    "page": "https://sanmarkkamlife.org/songs-of-grace-book-six/",
-   "edition": "Edition 1.0, November 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 841,
    "hasIntro": true,
    "glossary": 95,
@@ -2185,7 +2185,7 @@
       {
        "id": "3",
        "number": "003",
-       "title": "The Supreme Grace-light Octet",
+       "title": "Eight Verses on the Vast Grace-light",
        "translit": "Aruṭperuñsōti Aṭṭakam",
        "tamil": "அருட்பெருஞ்சோதி அட்டகம்",
        "count": 8
@@ -2241,7 +2241,7 @@
       {
        "id": "10",
        "number": "010",
-       "title": "The Devotee's Blessing",
+       "title": "The Good Fortune of the Devotees",
        "translit": "Aṭiyār Pēṟu",
        "tamil": "அடியார் பேறு",
        "count": 23
@@ -2289,7 +2289,7 @@
       {
        "id": "16",
        "number": "016",
-       "title": "The Lack of Self-agency",
+       "title": "Having No Freedom of My Own",
        "translit": "Taṟ Sutantaram Iṉmai",
        "tamil": "தற் சுதந்தரம் இன்மை",
        "count": 10
@@ -2521,7 +2521,7 @@
       {
        "id": "45",
        "number": "045",
-       "title": "The Ten of Wonder",
+       "title": "Ten Verses of Wonder",
        "translit": "Achsōp Pattu",
        "tamil": "அச்சோப் பத்து",
        "count": 12
@@ -2562,7 +2562,7 @@
    "tamilTitle": "ஆறாம் திருமுறை",
    "romanTitle": "Aaram Thirumurai",
    "page": "https://sanmarkkamlife.org/songs-of-grace-book-six/",
-   "edition": "Edition 1.0, November 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 841,
    "hasIntro": true,
    "glossary": 95,
@@ -2768,7 +2768,7 @@
       {
        "id": "23",
        "number": "071",
-       "title": "The Ten of Wonder",
+       "title": "Ten Verses of Wonder",
        "translit": "Antō Pattu",
        "tamil": "அந்தோ பத்து",
        "count": 12
@@ -3056,7 +3056,7 @@
       {
        "id": "59",
        "number": "107",
-       "title": "The Practice of Wisdom (Beating the Mouth-drum)",
+       "title": "The Practice of Wisdom (Proclaiming It Aloud)",
        "translit": "Ñāṉasariyai (Vāypaṟai Ārttal)",
        "tamil": "ஞானசரியை (வாய்பறை ஆர்த்தல்)",
        "count": 29
@@ -3073,7 +3073,7 @@
    "tamilTitle": "ஆறாம் திருமுறை",
    "romanTitle": "Aaram Thirumurai",
    "page": "https://sanmarkkamlife.org/songs-of-grace-book-six/",
-   "edition": "Edition 1.0, November 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 1127,
    "hasIntro": true,
    "glossary": 95,
@@ -3327,7 +3327,7 @@
       {
        "id": "29",
        "number": "138",
-       "title": "The Prevailing Slander",
+       "title": "Their Petty Slander Fades",
        "translit": "Taṅkuṟuvampu",
        "tamil": "தங்குறுவம்பு",
        "count": 22
@@ -3408,7 +3408,7 @@
    "tamilTitle": "சத்திய விண்ணப்பங்கள்",
    "romanTitle": "Sathya Vinnappangal",
    "page": "https://sanmarkkamlife.org/vinnappangal/",
-   "edition": "Edition 1.0, October 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 62,
    "hasIntro": true,
    "glossary": 117,
@@ -3951,7 +3951,7 @@
    "tamilTitle": "பேருபதேசம்",
    "romanTitle": "Perupadesam",
    "page": "https://sanmarkkamlife.org/perupadesam/",
-   "edition": "Edition 1.0, November 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 89,
    "hasIntro": true,
    "glossary": 21,
@@ -3981,7 +3981,7 @@
       {
        "id": "3",
        "number": "",
-       "title": "The Two Screens of Maya",
+       "title": "The Two Veils of Maya",
        "translit": "",
        "tamil": "",
        "count": 10
@@ -4062,7 +4062,7 @@
    "tamilTitle": "உபதேசக் குறிப்புகள்",
    "romanTitle": "Upadesa Kurippugal",
    "page": "https://sanmarkkamlife.org/upadesa-kurippukal/",
-   "edition": "Edition 1.0, November 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 320,
    "hasIntro": true,
    "glossary": 431,
@@ -4652,7 +4652,7 @@
       {
        "id": "73",
        "number": "73",
-       "title": "The Three Persons",
+       "title": "The Three Persons of Grammar",
        "translit": "",
        "tamil": "மூவிடம்",
        "count": 1
@@ -4844,7 +4844,7 @@
       {
        "id": "97",
        "number": "97",
-       "title": "The Learning That Does not Die",
+       "title": "The Learning of How not to Die",
        "translit": "",
        "tamil": "சாகாத கல்வி",
        "count": 1
@@ -4852,7 +4852,7 @@
       {
        "id": "98",
        "number": "98",
-       "title": "The Means to the Learning That Does not Die",
+       "title": "The Means to the Learning of How not to Die",
        "translit": "",
        "tamil": "சாகாக்கல்விக்கு ஏது",
        "count": 2
@@ -4972,7 +4972,7 @@
       {
        "id": "113",
        "number": "113",
-       "title": "The Common Vision",
+       "title": "The Vision That Looks on All Alike",
        "translit": "",
        "tamil": "பொதுப் பார்வை",
        "count": 1
@@ -5036,7 +5036,7 @@
       {
        "id": "121",
        "number": "121",
-       "title": "The Seven Screens",
+       "title": "The Seven Veils",
        "translit": "",
        "tamil": "ஏழு திரைகள்",
        "count": 2
@@ -5149,7 +5149,7 @@
    "tamilTitle": "ஜீவகாருண்ய ஒழுக்கம்",
    "romanTitle": "Jeeva Karunya Ozhukkam",
    "page": "https://sanmarkkamlife.org/jeeva-karunya-ozhukkham/",
-   "edition": "Edition 1.3, November 2026",
+   "edition": "Edition 1.4, December 2026",
    "passages": 114,
    "hasIntro": true,
    "glossary": 88,
@@ -6100,7 +6100,7 @@
    "tamilTitle": "முதன்மைத் தத்துவ வியாக்கியானங்கள்",
    "romanTitle": "Vyakhyanangal",
    "page": "https://sanmarkkamlife.org/vyakhyanangal/",
-   "edition": "Edition 1.0, October 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 141,
    "hasIntro": true,
    "glossary": 304,
@@ -6682,7 +6682,7 @@
       {
        "id": "42",
        "number": "42",
-       "title": "The Tattva Worlds: The Sense of \"I\"",
+       "title": "The Tattva Worlds: The Sense of “I”",
        "translit": "",
        "tamil": "",
        "count": 1
@@ -7267,7 +7267,7 @@
    "tamilTitle": "சிறு வியாக்கியானங்கள்",
    "romanTitle": "Siru Vyakhyanangal",
    "page": "https://sanmarkkamlife.org/siru-vyakhyanangal/",
-   "edition": "Edition 1.0, November 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 72,
    "hasIntro": true,
    "glossary": 135,
@@ -7890,7 +7890,7 @@
    "tamilTitle": "திருமுகங்கள்",
    "romanTitle": "Thirumugangal",
    "page": "https://sanmarkkamlife.org/thirumugangal/",
-   "edition": "Edition 1.0, November 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 63,
    "hasIntro": true,
    "glossary": 110,
@@ -8441,7 +8441,7 @@
    "tamilTitle": "அழைப்புகள், அறிவிப்புகள், கட்டளைகள்",
    "romanTitle": "Azhaippugal, Arivippugal, Kattalaigal",
    "page": "https://sanmarkkamlife.org/azhaippugal-arivippugal-kattalaigal/",
-   "edition": "Edition 1.0, November 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 71,
    "hasIntro": true,
    "glossary": 66,
@@ -8816,7 +8816,7 @@
     },
     {
      "id": "8",
-     "title": "The Burial Command to Those Bound to the Salai",
+     "title": "The Burial Command to Those Who Belong to the Salai",
      "translit": "Salai Sambandhigalukku Itta Samadhi Kattalai",
      "tamil": "சாலை சம்பந்திகளுக்கு இட்ட சமாதிக் கட்டளை",
      "sections": [
@@ -9280,7 +9280,7 @@
     },
     {
      "id": "18",
-     "title": "The Final Command to the Members of the Sangam",
+     "title": "The Command He Gave to the Members of the Sangam When He Closed the Door",
      "translit": "Sanmarga Sangatharkku Itta Iruthi Kattalai",
      "tamil": "சன்மார்க்க சங்கத்தார்க்கு இட்ட இறுதிக் கட்டளை",
      "sections": [
@@ -9295,7 +9295,7 @@
       {
        "id": "2",
        "number": "1",
-       "title": "The Last Words",
+       "title": "The Words Before He Closed the Door",
        "translit": "",
        "tamil": "",
        "count": 1
@@ -9320,7 +9320,7 @@
    "tamilTitle": "மருத்துவப் பகுதி",
    "romanTitle": "Maruthuva Paguthi",
    "page": "https://sanmarkkamlife.org/maruthuva-kurippugal/",
-   "edition": "Edition 1.0, November 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 11,
    "hasIntro": true,
    "glossary": 39,
@@ -9406,7 +9406,7 @@
       {
        "id": "2",
        "number": "2",
-       "title": "For Weakness, Wheezing and Loss of Semen",
+       "title": "For Weakness, Wheezing and Disorders of the Semen",
        "translit": "",
        "tamil": "",
        "count": 1
@@ -9455,7 +9455,7 @@
    "tamilTitle": "மனுமுறை கண்ட வாசகம்",
    "romanTitle": "Manu Murai Kanda Vasagam",
    "page": "https://sanmarkkamlife.org/manu-murai-kanda-vasagam/",
-   "edition": "Edition 1.0, November 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 63,
    "hasIntro": true,
    "glossary": 106,
@@ -10046,7 +10046,7 @@
    "tamilTitle": "நித்திய கரும விதி",
    "romanTitle": "Nithya Karma Vidhi",
    "page": "https://sanmarkkamlife.org/nithya-karma-vidhi/",
-   "edition": "Edition 1.0, November 2026",
+   "edition": "Edition 1.1, December 2026",
    "passages": 137,
    "hasIntro": true,
    "glossary": 342,
