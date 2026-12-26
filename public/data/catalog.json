@@ -3766,7 +3766,7 @@
       {
        "id": "24",
        "number": "24",
-       "title": "One True God; Kept from Religions, Sects and Paths",
+       "title": "One True God; Kept from Religions, Schools of Thought and Paths",
        "translit": "",
        "tamil": "",
        "count": 1
@@ -3997,7 +3997,7 @@
       {
        "id": "5",
        "number": "",
-       "title": "Leave Religion and Sect Behind",
+       "title": "Leave Religions and Schools of Thought Behind",
        "translit": "",
        "tamil": "",
        "count": 5
@@ -7270,7 +7270,7 @@
    "edition": "Edition 1.1, December 2026",
    "passages": 72,
    "hasIntro": true,
-   "glossary": 135,
+   "glossary": 131,
    "toc": [
     {
      "id": "1",
@@ -7641,7 +7641,7 @@
       {
        "id": "46",
        "number": "46",
-       "title": "Here Ends the Name of the Book",
+       "title": "Here Ends the Grammar of the Book’s Title",
        "translit": "",
        "tamil": "",
        "count": 1
@@ -7721,7 +7721,7 @@
       {
        "id": "9",
        "number": "9",
-       "title": "The Word Kondal",
+       "title": "The Word Koṇṭal",
        "translit": "",
        "tamil": "",
        "count": 1
@@ -7893,7 +7893,7 @@
    "edition": "Edition 1.1, December 2026",
    "passages": 63,
    "hasIntro": true,
-   "glossary": 110,
+   "glossary": 109,
    "toc": [
     {
      "id": "1",
@@ -10047,9 +10047,9 @@
    "romanTitle": "Nithya Karma Vidhi",
    "page": "https://sanmarkkamlife.org/nithya-karma-vidhi/",
    "edition": "Edition 1.1, December 2026",
-   "passages": 137,
+   "passages": 136,
    "hasIntro": true,
-   "glossary": 342,
+   "glossary": 331,
    "toc": [
     {
      "id": "1",
@@ -10495,7 +10495,7 @@
        "title": "Note 8: Rest After the Midday Meal",
        "translit": "",
        "tamil": "",
-       "count": 2
+       "count": 1
       },
       {
        "id": "9",
