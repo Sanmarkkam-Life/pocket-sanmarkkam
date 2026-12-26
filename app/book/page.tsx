@@ -3,14 +3,18 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import BookMeaning from "@/components/BookMeaning";
 import BookNotice from "@/components/BookNotice";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
+import { BOOK_LANG, editionLabel, useI18n } from "@/lib/i18n";
 import { catalogBook, loadBook, sectionHref } from "@/lib/data";
 
 function BookContents() {
   const id = useSearchParams().get("b");
   const book = catalogBook(id);
+  const i18n = useI18n();
+  const { t } = i18n;
   const [offline, setOffline] = useState<"idle" | "saving" | "saved" | "failed">("idle");
 
   // Opening the contents starts the download, so the whole book is on the phone before the first page.
@@ -23,8 +27,8 @@ function BookContents() {
   if (!book) {
     return (
       <>
-        <Header title="Book not found" back="/books" />
-        <p className="p-6 text-muted">This book is not in the app.</p>
+        <Header title={t("book.notFound")} back="/books" />
+        <p className="p-6 text-muted">{t("book.notInApp")}</p>
       </>
     );
   }
@@ -32,39 +36,40 @@ function BookContents() {
 
   return (
     <>
-      <Header title={book.short} back="/books" sub={book.edition} />
+      <Header title={<span lang={BOOK_LANG}>{book.short}</span>} back="/books" sub={editionLabel(i18n, book.edition)} />
       <main className="mx-auto max-w-2xl px-4 pt-4">
-        <h2 className="text-2xl font-extrabold leading-tight">{book.title}</h2>
-        <p className="font-read text-lg italic text-gold">{book.romanTitle}</p>
+        <h2 className="text-2xl font-extrabold leading-tight" lang={BOOK_LANG}>{book.title}</h2>
+        <BookMeaning id={book.id} className="mt-1 font-semibold text-muted" />
+        <p className="font-read text-lg italic text-gold" lang="ta-Latn">{book.romanTitle}</p>
         <p className="font-tamil text-lg text-muted" lang="ta">
           {book.tamilTitle}
         </p>
-        <p className="text-sm text-muted">Vallalar (Ramalinga Adigal)</p>
+        <p className="text-sm text-muted">{t("home.author")}</p>
         <BookNotice id={book.id} />
 
         <div className="mt-4 flex flex-wrap gap-2">
           {book.hasIntro && (
             <Link href={`/intro?b=${book.id}`} className="btn-line no-underline">
-              Introduction
+              {t("book.introduction")}
             </Link>
           )}
           {book.glossary > 0 && (
             <Link href={`/glossary?b=${book.id}`} className="btn-line no-underline">
-              Glossary ({book.glossary})
+              {t("book.glossaryCount", { n: book.glossary })}
             </Link>
           )}
           <a href={book.page} target="_blank" rel="noopener" className="btn-line no-underline">
-            PDF and printed book <Icon name="external" className="h-4 w-4" />
+            {t("book.pdf")} <Icon name="external" className="h-4 w-4" />
           </a>
         </div>
         <p className="mt-2 text-xs text-muted">
-          {offline === "saving" && "Saving this book on your phone…"}
-          {offline === "saved" && "✓ Saved on this phone: readable offline."}
-          {offline === "failed" && "Not saved yet: connect to the internet to read this book."}
+          {offline === "saving" && t("book.saving")}
+          {offline === "saved" && t("book.saved")}
+          {offline === "failed" && t("book.notSaved")}
         </p>
 
         {book.toc.map((w) => (
-          <section key={w.id} className="mt-6">
+          <section key={w.id} className="mt-6" lang={BOOK_LANG}>
             {many && (
               <h3 className="mb-2 font-extrabold">
                 {w.title}

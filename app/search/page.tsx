@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import Header from "@/components/Header";
+import { BOOK_LANG, useI18n } from "@/lib/i18n";
 import { catalog, loadSearch, passageHref } from "@/lib/data";
 import type { SearchRow } from "@/lib/types";
 
@@ -50,6 +51,7 @@ function Search() {
   const [book, setBook] = useState(params.get("in") ?? "");
   const [rows, setRows] = useState<SearchRow[] | null>(null);
   const [error, setError] = useState(false);
+  const { t: text, tn } = useI18n();
 
   useEffect(() => {
     loadSearch().then(setRows).catch(() => setError(true));
@@ -83,7 +85,7 @@ function Search() {
 
   return (
     <>
-      <Header title="Search" back="/books" />
+      <Header title={text("search.title")} back="/books" />
       <main className="mx-auto max-w-2xl px-4 pb-8">
         <div className="sticky top-[57px] z-10 -mx-4 space-y-2 bg-page/95 px-4 py-3 backdrop-blur">
           <input
@@ -91,24 +93,24 @@ function Search() {
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search the translation or the Tamil: compassion, light, கருணை…"
+            placeholder={text("search.placeholder")}
             className="w-full rounded-full border border-line bg-card px-4 py-2.5 text-ink outline-none focus:border-gold"
-            aria-label="Search the books"
+            aria-label={text("search.label")}
           />
-          <select value={book} onChange={(e) => setBook(e.target.value)} className="w-full rounded-full border border-line bg-card px-4 py-2 text-sm text-ink" aria-label="Search in">
-            <option value="">All books</option>
+          <select value={book} onChange={(e) => setBook(e.target.value)} className="w-full rounded-full border border-line bg-card px-4 py-2 text-sm text-ink" aria-label={text("search.in")}>
+            <option value="">{text("search.all")}</option>
             {catalog.map((b) => (
-              <option key={b.id} value={b.id}>
+              <option key={b.id} value={b.id} lang={BOOK_LANG}>
                 {b.title}
               </option>
             ))}
           </select>
         </div>
-        {error && <p className="py-6 text-muted">Search needs the internet the first time; after that it works offline.</p>}
-        {!rows && !error && q && <p className="py-6 text-muted">Preparing search…</p>}
+        {error && <p className="py-6 text-muted">{text("search.offline")}</p>}
+        {!rows && !error && q && <p className="py-6 text-muted">{text("search.preparing")}</p>}
         {rows && terms.length > 0 && (
           <p className="py-2 text-sm text-muted">
-            {results.total === 0 ? "Nothing found. Try another word." : `${results.total.toLocaleString()} passage${results.total === 1 ? "" : "s"}${results.total > LIMIT ? `, the first ${LIMIT} shown` : ""}`}
+            {results.total === 0 ? text("search.none") : results.total > LIMIT ? text("search.countLimit", { count: tn("search.count", results.total), limit: LIMIT }) : tn("search.count", results.total)}
           </p>
         )}
         <ul className="space-y-2">
@@ -117,8 +119,8 @@ function Search() {
             return (
               <li key={r[0] + r[1]}>
                 <Link href={passageHref(r[0], r[1])} className="card block p-4 text-ink no-underline">
-                  <div className="mb-1 text-xs font-bold text-gold">{r[2]}</div>
-                  <p className={`text-[0.95rem] leading-relaxed ${inTranslation ? "font-read" : "font-tamil"}`}>
+                  <div className="mb-1 text-xs font-bold text-gold" lang={BOOK_LANG}>{r[2]}</div>
+                  <p className={`text-[0.95rem] leading-relaxed ${inTranslation ? "font-read" : "font-tamil"}`} lang={inTranslation ? BOOK_LANG : "ta"}>
                     {snippet(inTranslation ? r[3] : r[4], terms).map((p, i) => (p.m ? <mark key={i}>{p.t}</mark> : <span key={i}>{p.t}</span>))}
                   </p>
                 </Link>

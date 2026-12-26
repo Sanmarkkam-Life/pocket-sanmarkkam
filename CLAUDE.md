@@ -26,6 +26,13 @@ Last updated: 2026-11-28. Start here in every session about the app. The agreed 
 - Routes: `/` home, `/books`, `/book?b=`, `/read?b=&w=&s=#p-<id>`, `/intro?b=`, `/glossary?b=`, `/search?q=&in=`, `/bookmarks`, `/audio`, `/resources`, `/support`, `/settings`. Query-string routes on purpose: a few static pages serve every book, which keeps offline simple.
 - Icons: `public/icons/*` made from `public/brand/sanmarkkam-life.png` (300 px source; a sharper master would help).
 
+## Languages (26 Dec 2026)
+- **Every screen text is in `locales/<language>.json`, never in the code.** `en.json` is the source and the fallback; `it.json` is Italian. A new language needs only its file (see `locales/README.md`). Check with `node scripts/check-locales.mjs`.
+- In a component: `const { t, tn, rich, date } = useI18n()` (`lib/i18n.tsx`). New text: add the key to `en.json` first, then to the other files.
+- Choice in Settings (`components/LanguageChoice.tsx`), saved in `pocket_lang_v1`; the first time, the phone's language. The KarunAI chat (synced, never edited here) keeps its own key `karunai_app_lang`; `lib/i18n.tsx` keeps the two equal in both directions.
+- Book texts are not translated here. Their elements carry `lang={BOOK_LANG}`; the page never says which language a book is in.
+- Pages of the website and the Donorbox forms differ per language: `url.*` in the language file.
+
 ## How to run
 ```powershell
 py scripts\export_books.py            # refresh book data (in the Drive folder)

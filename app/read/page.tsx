@@ -6,6 +6,7 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import BookNotice from "@/components/BookNotice";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
+import { BOOK_LANG, useI18n } from "@/lib/i18n";
 import LayerToggles from "@/components/LayerToggles";
 import PassageView from "@/components/PassageView";
 import { catalogBook, loadBook, sectionHref } from "@/lib/data";
@@ -20,6 +21,7 @@ function Reader() {
   const meta = catalogBook(id);
   const [book, setBook] = useState<Book | null>(null);
   const [error, setError] = useState(false);
+  const { t: text } = useI18n();
 
   useEffect(() => {
     if (!meta) return;
@@ -68,7 +70,7 @@ function Reader() {
     };
   }, [here, meta, w, s]);
 
-  if (!meta) return <Header title="Book not found" back="/books" />;
+  if (!meta) return <Header title={text("book.notFound")} back="/books" />;
 
   const many = (book?.works.length ?? 1) > 1;
   const title = here ? `${here.sec.number ? here.sec.number.replace(/^0+/, "") + ". " : ""}${here.sec.title}` : meta.short;
@@ -77,7 +79,11 @@ function Reader() {
 
   return (
     <>
-      <Header title={meta.short} back={`/book?b=${meta.id}`} sub={here ? (many ? `${here.wk.title}${here.wk.translit ? " · " + here.wk.translit : ""}` : meta.romanTitle) : undefined} />
+      <Header
+        title={<span lang={BOOK_LANG}>{meta.short}</span>}
+        back={`/book?b=${meta.id}`}
+        sub={here ? <span lang={BOOK_LANG}>{many ? `${here.wk.title}${here.wk.translit ? " · " + here.wk.translit : ""}` : meta.romanTitle}</span> : undefined}
+      />
       <div className="sticky top-[57px] z-10 border-b border-line bg-page/95 backdrop-blur">
         <div className="mx-auto max-w-2xl px-4 py-2">
           <LayerToggles compact />
@@ -85,13 +91,13 @@ function Reader() {
       </div>
       <main className="mx-auto max-w-2xl px-4">
         <BookNotice id={meta.id} />
-        {error && <p className="py-8 text-muted">This book is not on your phone yet. Connect to the internet once and open it again.</p>}
-        {!book && !error && <p className="py-8 text-muted">Opening the book…</p>}
-        {book && !here && <p className="py-8 text-muted">This part of the book was not found.</p>}
+        {error && <p className="py-8 text-muted">{text("read.offline")}</p>}
+        {!book && !error && <p className="py-8 text-muted">{text("read.opening")}</p>}
+        {book && !here && <p className="py-8 text-muted">{text("read.partNotFound")}</p>}
         {here && (
           <>
             <div className="pb-2 pt-5">
-              <h2 className="text-xl font-extrabold leading-snug">{title}</h2>
+              <h2 className="text-xl font-extrabold leading-snug" lang={BOOK_LANG}>{title}</h2>
               {here.sec.translit && <p className="font-read italic text-muted">{here.sec.translit}</p>}
               {here.sec.tamil && (
                 <p className="font-tamil text-muted" lang="ta">
@@ -101,10 +107,10 @@ function Reader() {
             </div>
             {here.sec.blocks.map((b, i) => {
               if (b.type === "passage") return <PassageView key={b.id} p={b} bookId={meta.id} refLabel={refFor(b.n)} />;
-              if (b.type === "heading") return <h3 key={i} className="pt-4 font-extrabold" dangerouslySetInnerHTML={{ __html: b.html }} />;
-              if (b.type === "para") return <p key={i} className="reading py-2 font-read" dangerouslySetInnerHTML={{ __html: b.html }} />;
+              if (b.type === "heading") return <h3 key={i} lang={BOOK_LANG} className="pt-4 font-extrabold" dangerouslySetInnerHTML={{ __html: b.html }} />;
+              if (b.type === "para") return <p key={i} lang={BOOK_LANG} className="reading py-2 font-read" dangerouslySetInnerHTML={{ __html: b.html }} />;
               return (
-                <div key={i} className="my-4 overflow-x-auto rounded-xl border border-line">
+                <div key={i} lang={BOOK_LANG} className="my-4 overflow-x-auto rounded-xl border border-line">
                   <table className="w-full text-left text-sm">
                     <tbody>
                       {b.rows.map((row, r) => (
@@ -119,23 +125,23 @@ function Reader() {
                 </div>
               );
             })}
-            <nav className="my-8 grid grid-cols-2 gap-3" aria-label="Sections">
+            <nav className="my-8 grid grid-cols-2 gap-3" aria-label={text("read.sections")}>
               {prev ? (
                 <Link href={sectionHref(meta.id, prev.wk.id, prev.sec.id)} className="card flex items-center gap-2 p-3 text-sm text-ink no-underline">
                   <Icon name="back" className="h-4 w-4 shrink-0" />
-                  <span className="line-clamp-2">{prev.sec.title}</span>
+                  <span className="line-clamp-2" lang={BOOK_LANG}>{prev.sec.title}</span>
                 </Link>
               ) : (
                 <span />
               )}
               {next ? (
                 <Link href={sectionHref(meta.id, next.wk.id, next.sec.id)} className="card flex items-center justify-end gap-2 p-3 text-right text-sm text-ink no-underline">
-                  <span className="line-clamp-2">{next.sec.title}</span>
+                  <span className="line-clamp-2" lang={BOOK_LANG}>{next.sec.title}</span>
                   <Icon name="next" className="h-4 w-4 shrink-0" />
                 </Link>
               ) : (
                 <Link href={`/book?b=${meta.id}`} className="card p-3 text-right text-sm text-ink no-underline">
-                  End of the book · Contents
+                  {text("read.end")}
                 </Link>
               )}
             </nav>

@@ -42,6 +42,10 @@
   a {
     @apply text-gold;
   }
+  /* a reader of another language: hidden for the moment until the texts are switched (lib/locales.ts) */
+  .lang-wait body {
+    visibility: hidden;
+  }
 }
 
 @layer components {

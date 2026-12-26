@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Icon from "./Icon";
+import { useI18n } from "@/lib/i18n";
 import { IS_NATIVE, openExternal } from "@/lib/native";
 
 // A gentle rating request, phone app only: from the 5th day the app is opened (days counted by
@@ -14,6 +15,7 @@ const PLAY_REVIEW = "https://play.google.com/store/apps/details?id=org.sanmarkka
 
 export default function RateCard() {
   const [show, setShow] = useState(false);
+  const { t } = useI18n();
 
   useEffect(() => {
     if (!IS_NATIVE) return;
@@ -38,18 +40,18 @@ export default function RateCard() {
   };
 
   return (
-    <section className="card mt-4 p-5" aria-label="Rate the app">
+    <section className="card mt-4 p-5" aria-label={t("rate.label")}>
       <div className="text-2xl" aria-hidden="true">
         🪔
       </div>
-      <h2 className="mt-1 font-extrabold">Is Pocket Sanmarkkam helping you?</h2>
-      <p className="mt-1 text-sm text-muted">A rating helps others find Vallalar&apos;s words.</p>
+      <h2 className="mt-1 font-extrabold">{t("rate.title")}</h2>
+      <p className="mt-1 text-sm text-muted">{t("rate.text")}</p>
       <div className="mt-3 flex gap-3">
         <button type="button" onClick={rate} className="btn-gold">
-          Rate the app <Icon name="external" className="h-4 w-4" />
+          {t("rate.button")} <Icon name="external" className="h-4 w-4" />
         </button>
         <button type="button" onClick={done} className="text-sm font-bold text-muted">
-          Not now
+          {t("rate.later")}
         </button>
       </div>
     </section>

@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import "./globals.css";
 import BottomNav from "@/components/BottomNav";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
+import { LanguageProvider } from "@/lib/i18n";
+import { langScript } from "@/lib/locales";
 import { PrefsProvider, noFlashScript } from "@/lib/prefs";
 
 // Android app only: Capacitor's local server answers /read with index.html (the home page). Before
@@ -37,12 +39,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         {process.env.NEXT_PUBLIC_NATIVE === "1" && <script dangerouslySetInnerHTML={{ __html: androidPathFix }} />}
         <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
+        <script dangerouslySetInnerHTML={{ __html: langScript }} />
       </head>
       <body>
-        <PrefsProvider>
-          <div className="pb-nav">{children}</div>
-          <BottomNav />
-        </PrefsProvider>
+        <LanguageProvider>
+          <PrefsProvider>
+            <div className="pb-nav">{children}</div>
+            <BottomNav />
+          </PrefsProvider>
+        </LanguageProvider>
         <ServiceWorkerRegister />
       </body>
     </html>

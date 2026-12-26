@@ -1,14 +1,15 @@
 // Giving, the same way TamiLearn does it (13 TamiLearn App/lib/giving.ts): the app holds no
 // payment code. Gifts go through the organisation's existing Donorbox form (card, Apple Pay,
 // Google Pay, PayPal; monthly or once; email receipt), opened inside the app, pre-filled.
-export const DONORBOX_CAMPAIGN = "sanmarkkam-en-monthly"; // the campaign the website's donate page uses
+// The campaign (the form's name at Donorbox) is `url.donorboxMonthly` / `url.donorboxOnce` in /locales: the one
+// the website's donate page of that language uses.
 
 export type Interval = "monthly" | "once";
 
 export const AMOUNT_OPTIONS = [
-  { amount: 5, label: "Feed a Soul", impact: "Places an Emporium product, herbs or wholesome food, in hands that need it." },
-  { amount: 20, label: "Keep the Light", impact: "Keeps our free publications, satsangs and food service alive." },
-  { amount: 50, label: "Open a Path", impact: "Helps open new centres and carry the mission to new countries." },
+  { amount: 5, label: "donate.5.label", impact: "donate.5.impact" },
+  { amount: 20, label: "donate.20.label", impact: "donate.20.impact" },
+  { amount: 50, label: "donate.50.label", impact: "donate.50.impact" },
 ] as const;
 
 export const DEFAULT_AMOUNT = 20;
@@ -23,8 +24,8 @@ export function parseCustomAmount(raw: string): number | null {
 }
 
 /** Donorbox reads `amount` and `default_interval` (m = monthly, o = once). */
-export function donorboxUrl(o: { amount: number; interval: Interval; placement: string; embed: boolean }) {
-  const base = `https://donorbox.org/${o.embed ? "embed/" : ""}${DONORBOX_CAMPAIGN}`;
+export function donorboxUrl(o: { campaign: string; amount: number; interval: Interval; placement: string; embed: boolean }) {
+  const base = `https://donorbox.org/${o.embed ? "embed/" : ""}${o.campaign}`;
   const params = new URLSearchParams({
     amount: String(o.amount),
     default_interval: o.interval === "monthly" ? "m" : "o",
