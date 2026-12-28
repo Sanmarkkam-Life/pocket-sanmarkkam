@@ -150,7 +150,7 @@
   "audio.booksText": "La traduzione, letta ad alta voce. L'audio arriva da sanmarkkamlife.org, quindi serve internet.",
   "audio.readBook": "Leggi il libro",
   "audio.missing": "I Libri I e V non hanno ancora un audiolibro.",
-  "audio.maruthuvaNote": "Introduzioni, erbe e note; la tabella delle erbe non viene letta.",
+  "audio.maruthuvaNote": "Introduzioni, erbe e note, con le avvertenze; la tabella delle erbe non viene letta.",
   "audio.startsAt": "Comincia al minuto {time}.",
   "audio.opensAt": "Si apre su YouTube al minuto {time}.",
   "audio.mahamantra.title": "Il Maha Mantra",
@@ -264,7 +264,7 @@
   "settings.aboutText": "Gli scritti di Vallalar pubblicati da Sanmarkkam Life: il testo tamil di Ramalinga Adigal (di pubblico dominio), con traslitterazione, traduzione e commento sotto licenza CC BY 4.0. Qui trovi solo edizioni approvate.",
   "settings.privacy": "Nessun account, nessun tracciamento. Le tue impostazioni e i tuoi segnalibri restano su questo telefono.",
   "settings.mistake": "Hai trovato un errore o hai un'idea? <a>Scrivi al team</a>, se puoi con il libro e il numero della strofa.",
-  "settings.version": "Testi dei libri aggiornati il {date} · versione dell'app 0.1 (anteprima)",
+  "settings.version": "Testi dei libri aggiornati il {date} · versione dell'app 1.2",
 
   "url.journey": "https://sanmarkkamlife.org/it/cammino/?utm_source=pocket-sanmarkkam&utm_medium=app",
   "url.donate": "https://sanmarkkamlife.org/it/dona/",

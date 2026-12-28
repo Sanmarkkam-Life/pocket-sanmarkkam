@@ -150,7 +150,7 @@
   "audio.booksText": "The translation, read aloud. Audio plays from sanmarkkamlife.org, so it needs the internet.",
   "audio.readBook": "Read the book",
   "audio.missing": "Books I and V have no audiobook yet.",
-  "audio.maruthuvaNote": "Introductions, herbs and notes; the herb table is not read.",
+  "audio.maruthuvaNote": "Introductions, herbs and notes, with the warnings; the herb table is not read.",
   "audio.startsAt": "Starts at {time}.",
   "audio.opensAt": "Opens on YouTube at {time}.",
   "audio.mahamantra.title": "The Maha Mantra",
@@ -272,7 +272,7 @@
   "settings.aboutText": "Vallalar's writings as published by Sanmarkkam Life: the Tamil of Ramalinga Adigal (public domain), with transliteration, translation and commentary under CC BY 4.0. Only approved editions appear here.",
   "settings.privacy": "No account, no tracking. Your settings and bookmarks stay on this phone.",
   "settings.mistake": "Found a mistake, or have an idea? <a>Tell the team</a>, with the book and verse number if you can.",
-  "settings.version": "Book texts updated on {date} · app version 0.1 (preview)",
+  "settings.version": "Book texts updated on {date} · app version 1.2",
 
   "url.journey": "https://sanmarkkamlife.org/journey/?utm_source=pocket-sanmarkkam&utm_medium=app",
   "url.donate": "https://sanmarkkamlife.org/donate/",

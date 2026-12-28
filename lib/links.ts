@@ -4,7 +4,7 @@ import type { Key } from "./i18n";
 // the app holds no payment or sign-up code of its own.
 export const SITE = "https://sanmarkkamlife.org";
 // Ideas and mistakes: Google Form "Pocket Sanmarkkam feedback" in the organisation's Drive (answers in its Responses tab).
-export const FEEDBACK_URL = "https://docs.google.com/forms/d/e/1FAIpQLScedqjrdGIZo0vwwYohr8Vwxbd_gg5lS19qrqC5RssyLLd51w/viewform";
+export const FEEDBACK_URL = "https://docs.google.com/forms/d/1kgvrmTYMl6QYGxuGy1ASHw91aaGVaq-Hpkg4sZ3r8pE/viewform";
 
 export const support: { id: string; url: Key; icon: string; primary?: boolean }[] = [
   { id: "donate", url: "url.donate", icon: "heart", primary: true }, // the app opens the Donorbox form itself
@@ -89,5 +89,5 @@ export const audiobooks: { book: string; title: string; note?: Key; src: string 
   { book: "azhaippugal", title: "Invitations, Announcements and Sacred Directives (Azhaippugal, Arivippugal, Kattalaigal)", src: up("2026/11/Invitations-Announcements-and-Sacred-Directives-audiobook.mp3") },
   { book: "personal-conduct", title: "Personal Conduct and Daily Discipline (Nithya Karma Vidhi)", src: up("2026/11/Nithya-Karma-Vidhi-Vallalars-Rules-for-Daily-Practice-audiobook.mp3") },
   { book: "manu-murai", title: "The Justice of King Manu (Manu Murai Kanda Vasagam)", src: up("2026/10/The-Justice-of-King-Manu-audiobook.mp3") },
-  { book: "maruthuva", title: "The Medical and Herbal Writings of Vallalar (Maruthuva Paguthi)", note: "audio.maruthuvaNote", src: up("2026/11/The-Medical-and-Herbal-Writings-of-Vallalar-audiobook.mp3") },
+  { book: "maruthuva", title: "The Medical and Herbal Writings of Vallalar (Maruthuva Paguthi)", note: "audio.maruthuvaNote", src: up("2026/12/The-Medical-and-Herbal-Writings-of-Vallalar-audiobook-edition-1.1.mp3") },
 ];

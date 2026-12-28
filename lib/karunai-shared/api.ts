@@ -3,7 +3,7 @@
 export const KARUNAI_URL = "https://sanmarkkamlife.org/wp-admin/admin-ajax.php?action=karunai_chat";
 export const REPORT_URL = "https://sanmarkkamlife.org/wp-admin/admin-ajax.php?action=karunai_report";
 export const PRIVACY_URL = "https://sanmarkkamlife.org/privacy/";
-export const SUPPORT_URL = "https://sanmarkkamlife.org/mobile-app/";
+export const SUPPORT_URL = "https://sanmarkkamlife.org/pocket-sanmarkkam/";
 export const DAILY_LIMIT = 10; // same as the website page: questions per day on one device
 
 export type Msg = { role: "user" | "assistant"; content: string; sources?: string[] };
