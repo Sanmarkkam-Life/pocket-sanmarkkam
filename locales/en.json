@@ -101,7 +101,7 @@
   "book.introOffline": "Connect to the internet once to save this book.",
   "book.findWord": "Find a word",
   "book.notTranslated": "This book is not yet available in translation.",
-  "book.noticeMedical": "These are Vallalar’s historical medical and herbal writings, shared for study. They are not health or medical advice. For any health matter, please see a qualified doctor or specialist.",
+  "book.noticeMedical": "These are Vallalar’s historical medical and herbal writings, shared for study. They are not health or medical advice. For any health matter, please see a qualified doctor or specialist. This book names poisonous plants and substances, some of them deadly. It is a historical record, not a manual: do not make, take or give to anyone any preparation it describes.",
 
   "read.offline": "This book is not on your phone yet. Connect to the internet once and open it again.",
   "read.opening": "Opening the book…",
