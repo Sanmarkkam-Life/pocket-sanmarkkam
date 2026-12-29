@@ -4856,7 +4856,7 @@
       {
        "id": "97",
        "number": "97",
-       "title": "L'apprendimento del non morire",
+       "title": "Il sapere del non morire",
        "translit": "",
        "tamil": "சாகாத கல்வி",
        "count": 1
@@ -4864,7 +4864,7 @@
       {
        "id": "98",
        "number": "98",
-       "title": "Il mezzo per l'apprendimento del non morire",
+       "title": "Il mezzo per il sapere del non morire",
        "translit": "",
        "tamil": "சாகாக்கல்விக்கு ஏது",
        "count": 2
@@ -9933,7 +9933,7 @@
    "edition": "Edition 0.9, December 2026",
    "passages": 136,
    "hasIntro": true,
-   "glossary": 335,
+   "glossary": 331,
    "toc": [
     {
      "id": "1",
