@@ -9,7 +9,7 @@ Last updated: 2026-11-28. Start here in every session about the app. The agreed 
 - Tone: as the org's voice: direct, warm, short. Donation asks are gentle, one place only (the Support tab and one footer line).
 
 ## Rules
-1. **Only published books.** An approved Edition 1.0 or later, never a draft or Review Draft. The exporter refuses a book whose edition line is missing, below 1.0, or says Review Draft, or whose file name says DRAFT (unless `books.json` explains why in `allowDraftName`). When unsure, ask the `04 Publications` session; don't guess.
+1. **Only published books.** An approved Edition 1.0 or later, never a draft or Review Draft. The exporter refuses a book whose edition line is missing, below 1.0, or says Review Draft, or whose file name says DRAFT (unless `books.json` explains why in `allowDraftName`). The only exception is a translation exported with `--allow-review` (below). When unsure, ask the `04 Publications` session; don't guess.
 2. **Never edit anything in `..\04 Publications`.** The exporter only reads the finished Word files there.
 3. **No new deploy target, website page or menu change without the user's OK.** (Pushing fixes to the live app is fine once the user has reviewed them.)
 4. `node_modules`, `.next` and `.env.local` never go on Drive. The app runs from a local copy (below).
@@ -30,12 +30,27 @@ Last updated: 2026-11-28. Start here in every session about the app. The agreed 
 - **Every screen text is in `locales/<language>.json`, never in the code.** `en.json` is the source and the fallback; `it.json` is Italian. A new language needs only its file (see `locales/README.md`). Check with `node scripts/check-locales.mjs`.
 - In a component: `const { t, tn, rich, date } = useI18n()` (`lib/i18n.tsx`). New text: add the key to `en.json` first, then to the other files.
 - Choice in Settings (`components/LanguageChoice.tsx`), saved in `pocket_lang_v1`; the first time, the phone's language. The KarunAI chat (synced, never edited here) keeps its own key `karunai_app_lang`; `lib/i18n.tsx` keeps the two equal in both directions.
-- Book texts are not translated here. Their elements carry `lang={BOOK_LANG}`; the page never says which language a book is in.
+- The page never says which language a book is in; the elements with book text carry the right `lang`.
+
+## Translated books (29 Dec 2026)
+**After any correction of an Italian book, one command:**
+```powershell
+py -X utf8 scripts\export_books.py --lang it --allow-review
+```
+- It reads the Word files listed in `scripts/books.it.json` and writes `public/data/it/` (same files as `public/data/`). `--allow-review` lets edition 0.9 through; it works only together with `--lang`, so our own books can never go out below 1.0.
+- **Every passage must have the same id as in our own books**, because bookmarks, links and "Continue reading" depend on it. The command compares the Tamil of every passage and lists each difference in `scripts/export-report.it.md`: read it. If an id would open another passage, or a file is missing, it writes nothing and says why.
+- Our own books changed too? Run `py -X utf8 scripts\export_books.py` first, then the command above. Outside the Drive folder it finds `04 Publications` on `I:`; otherwise `--pubs <folder>`.
+- Headings printed in capitals get their normal letters from the book's web page (`<book>\web\*page.html`), otherwise from the book's own text; the report lists the second kind.
+- Perupadesam comes from `11 Scaling Kit\10 Test files\publish 0.9\` for now; see `sourceNote` in `books.it.json`.
+- The mark "Edizione 0.9, bozza di revisione" follows the edition line in the Word file and goes away at 1.0. At that point also change `settings.aboutText` in `it.json`, which explains the 0.9 editions.
+- A book without a translation (Maruthuva, no approved Italian edition) is shown from our own books with the note `book.notTranslated`. When it is approved, add it to `books.it.json`.
+- **A new language:** `scripts/books.<code>.json` with its own words (copy the Italian one), the command with `--lang <code>`, and `locales/<code>.json`. No code change.
+- In the code: pages take titles from `useBooks()` and texts from `useBook`, `useDaily`, `useSearchIndex` (`lib/books.tsx`), never from `lib/data.ts`. Only the reader's language is loaded; a missing translated file falls back to our own. The recordings on `/audio` belong to our own books and keep their titles.
 - Pages of the website and the Donorbox forms differ per language: `url.*` in the language file.
 
 ## How to run
 ```powershell
-py scripts\export_books.py            # refresh book data (in the Drive folder)
+py -X utf8 scripts\export_books.py    # refresh book data; translations: see "Translated books"
 .\scripts\run-local.ps1               # dev, http://localhost:3001
 .\scripts\run-local.ps1 build         # production build (must pass with no warnings)
 .\scripts\run-local.ps1 start         # build + production server (service worker on)

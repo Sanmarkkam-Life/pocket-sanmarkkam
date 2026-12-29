@@ -62,6 +62,7 @@
   "books.prose": "The prose: his teachings, petitions, letters, commands and notes.",
   "books.edition": "Edition {n}",
   "books.editionDate": "Edition {n}, {date}",
+  "books.editionReview": "Edition {n}, review draft",
   "books.verses.one": "{n} verse",
   "books.verses.other": "{n} verses",
   "books.passages.one": "{n} passage",
@@ -100,6 +101,7 @@
   "book.notSaved": "Not saved yet: connect to the internet to read this book.",
   "book.introOffline": "Connect to the internet once to save this book.",
   "book.findWord": "Find a word",
+  "book.notTranslated": "This book is not yet available in translation.",
   "book.noticeMedical": "These are Vallalar’s historical medical and herbal writings, shared for study. They are not health or medical advice. For any health matter, please see a qualified doctor or specialist.",
 
   "read.offline": "This book is not on your phone yet. Connect to the internet once and open it again.",

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import Icon from "./Icon";
-import { BOOK_LANG, useI18n } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { passageHref, stripTags } from "@/lib/data";
 import { shareText } from "@/lib/share";
@@ -11,7 +11,7 @@ import { shareBase } from "@/lib/native";
 import type { Passage } from "@/lib/types";
 
 /** One verse or prose passage, with the layers the reader has switched on. */
-export default function PassageView({ p, bookId, refLabel }: { p: Passage; bookId: string; refLabel: string }) {
+export default function PassageView({ p, bookId, refLabel, lang }: { p: Passage; bookId: string; refLabel: string; lang: string }) {
   const { settings, isBookmarked, toggleBookmark } = usePrefs();
   const [toast, setToast] = useState("");
   const { t } = useI18n();
@@ -41,7 +41,7 @@ export default function PassageView({ p, bookId, refLabel }: { p: Passage; bookI
   return (
     <article id={`p-${p.id}`} className="scroll-mt-28 border-b border-line py-5 last:border-b-0">
       {p.note?.map((n, i) => (
-        <p key={i} lang={BOOK_LANG} className="mb-3 text-sm text-muted" dangerouslySetInnerHTML={{ __html: n }} />
+        <p key={i} lang={lang} className="mb-3 text-sm text-muted" dangerouslySetInnerHTML={{ __html: n }} />
       ))}
 
       <div className="mb-2 flex items-center gap-2">
@@ -59,7 +59,7 @@ export default function PassageView({ p, bookId, refLabel }: { p: Passage; bookI
           <Icon name="share" className="h-[18px] w-[18px]" />
         </button>
         <button
-          onClick={() => toggleBookmark({ book: bookId, id: p.id, ref: refLabel, text: plainTranslation.slice(0, 160) })}
+          onClick={() => toggleBookmark({ book: bookId, id: p.id, ref: refLabel, text: plainTranslation.slice(0, 160), lang })}
           className={`rounded-full p-1.5 ${marked ? "text-gold" : "text-muted"}`}
           aria-label={marked ? t("read.unbookmark") : t("read.bookmark")}
           aria-pressed={marked}
@@ -87,7 +87,7 @@ export default function PassageView({ p, bookId, refLabel }: { p: Passage; bookI
         <div className="mb-2 font-tamil text-sm text-muted" lang="ta">{p.tamil.map((line) => stripTags(line)).join(" ")}</div>
       )}
 
-      <div className="reading space-y-3 font-read" lang={BOOK_LANG}>
+      <div className="reading space-y-3 font-read" lang={lang}>
         {translation.map((para, i) => (
           <p key={i} dangerouslySetInnerHTML={{ __html: para }} />
         ))}
@@ -96,7 +96,7 @@ export default function PassageView({ p, bookId, refLabel }: { p: Passage; bookI
       {settings.showCommentary && p.commentary && (
         <div className="mt-4 rounded-xl border-l-4 border-gold/60 bg-gold-soft/60 px-4 py-3">
           <div className="label mb-1">{t("read.commentary")}</div>
-          <div className="reading space-y-3 font-read text-[0.95em]" lang={BOOK_LANG}>
+          <div className="reading space-y-3 font-read text-[0.95em]" lang={lang}>
             {p.commentary.map((para, i) => (
               <p key={i} dangerouslySetInnerHTML={{ __html: para }} />
             ))}

@@ -1,0 +1,171 @@
+{
+  "_note": "The translated books, read by export_books.py --lang it. Ids, collection, Tamil title and order come from books.json. A book that is not here (Maruthuva: no approved edition) is shown from books.json, with a note. 'source' is relative to 'folder' or a full path. Edition 0.9 needs --allow-review.",
+  "folder": "I:/My Drive/Sanmarkkam Life Italia/04 Publications",
+  "words": {
+    "translation": "TRADUZIONE",
+    "commentary": "COMMENTO",
+    "note": "NOTA DEL CURATORE|NOTA",
+    "edition": "Edizione",
+    "review": "bozza di revisione",
+    "months": [
+      "gennaio",
+      "febbraio",
+      "marzo",
+      "aprile",
+      "maggio",
+      "giugno",
+      "luglio",
+      "agosto",
+      "settembre",
+      "ottobre",
+      "novembre",
+      "dicembre"
+    ],
+    "skip": "AVVERTENZA|L['’]AUTORE|INDICE|SOMMARIO",
+    "end": "CHI È SANMARKKAM LIFE",
+    "glossary": "GLOSSARIO",
+    "introduction": "INTRODUZIONE",
+    "context": "NOTA SUL CONTESTO",
+    "part": "PARTE ([IVXLC]+|PRIMA|SECONDA|TERZA)",
+    "songs": "CANTI DELLA GRAZIA",
+    "songsTitle": "Canti della Grazia",
+    "book": "LIBRO",
+    "notTranslit": "Nota|A |Al |Alla |Ai |Da |Dal "
+  },
+  "books": [
+    {
+      "id": "agaval",
+      "title": "L'inno alla Vasta Luce di Grazia",
+      "short": "L'Agaval",
+      "page": "https://sanmarkkamlife.org/it/inno-alla-vasta-luce-di-grazia/",
+      "source": "Agaval/Inno-alla-Vasta-Luce-di-Grazia-Arut-Perum-Jothi-Agaval-it.docx"
+    },
+    {
+      "id": "book-1",
+      "title": "Canti della Grazia, Libro I",
+      "short": "Libro I",
+      "page": "https://sanmarkkamlife.org/it/canti-della-grazia-libro-uno/",
+      "source": "Canti della Grazia Libro I/Canti-della-Grazia-Libro-I-Mudhalaam-Thirumurai-it.docx"
+    },
+    {
+      "id": "book-2",
+      "title": "Canti della Grazia, Libro II",
+      "short": "Libro II",
+      "page": "https://sanmarkkamlife.org/it/canti-della-grazia-libro-due/",
+      "source": "Canti della Grazia Libro II/Canti-della-Grazia-Libro-II-Irandaam-Thirumurai-it.docx"
+    },
+    {
+      "id": "book-3",
+      "title": "Canti della Grazia, Libro III",
+      "short": "Libro III",
+      "page": "https://sanmarkkamlife.org/it/canti-della-grazia-libro-tre/",
+      "source": "Canti della Grazia Libro III/Canti-della-Grazia-Libro-III-Moondraam-Thirumurai-it.docx"
+    },
+    {
+      "id": "book-4",
+      "title": "Canti della Grazia, Libro IV",
+      "short": "Libro IV",
+      "page": "https://sanmarkkamlife.org/it/canti-della-grazia-libro-quattro/",
+      "source": "Canti della Grazia Libro IV/Canti-della-Grazia-Libro-IV-Naangaam-Thirumurai-it.docx"
+    },
+    {
+      "id": "book-5",
+      "title": "Canti della Grazia, Libro V",
+      "short": "Libro V",
+      "page": "https://sanmarkkamlife.org/it/canti-della-grazia-libro-cinque/",
+      "source": "Canti della Grazia Libro V/Canti-della-Grazia-Libro-V-Aintham-Thirumurai-it.docx"
+    },
+    {
+      "id": "book-6-1",
+      "title": "Canti della Grazia, Libro VI, Volume 1",
+      "short": "Libro VI, Vol. 1",
+      "page": "https://sanmarkkamlife.org/it/canti-della-grazia-libro-sei/volume-uno/",
+      "source": "Canti della Grazia Libro VI Volume 1/Canti-della-Grazia-Libro-VI-Volume-1-Aaram-Thirumurai-it.docx"
+    },
+    {
+      "id": "book-6-2",
+      "title": "Canti della Grazia, Libro VI, Volume 2",
+      "short": "Libro VI, Vol. 2",
+      "page": "https://sanmarkkamlife.org/it/canti-della-grazia-libro-sei/volume-due/",
+      "source": "Canti della Grazia Libro VI Volume 2/Canti-della-Grazia-Libro-VI-Volume-2-Aaram-Thirumurai-it.docx"
+    },
+    {
+      "id": "book-6-3",
+      "title": "Canti della Grazia, Libro VI, Volume 3",
+      "short": "Libro VI, Vol. 3",
+      "page": "https://sanmarkkamlife.org/it/canti-della-grazia-libro-sei/volume-tre/",
+      "source": "Canti della Grazia Libro VI Volume 3/Canti-della-Grazia-Libro-VI-Volume-3-Aaram-Thirumurai-it.docx"
+    },
+    {
+      "id": "vinnappangal",
+      "title": "Le vere suppliche",
+      "short": "Le vere suppliche",
+      "page": "https://sanmarkkamlife.org/it/le-vere-suppliche/",
+      "source": "Vinnappangal/Le-vere-suppliche-Vinnappangal-it.docx"
+    },
+    {
+      "id": "perupadesam",
+      "title": "Il Grande Insegnamento",
+      "short": "Il Grande Insegnamento",
+      "page": "https://sanmarkkamlife.org/it/il-grande-insegnamento/",
+      "source": "I:/My Drive/Sanmarkkam Life International/11 Scaling Kit/10 Test files/publish 0.9/Perupadesam/Il-Grande-Insegnamento-Perupadesam-it.docx",
+      "sourceNote": "The copy in the Italia drive says Edition 1.0, but nobody has approved it yet. Point here to Perupadesam/... once edition 1.0 is approved."
+    },
+    {
+      "id": "upadesa-kurippugal",
+      "title": "Appunti degli insegnamenti",
+      "short": "Appunti degli insegnamenti",
+      "page": "https://sanmarkkamlife.org/it/appunti-degli-insegnamenti/",
+      "source": "Upadesa/Appunti-degli-insegnamenti-Upadesa-Kurippugal-it.docx"
+    },
+    {
+      "id": "jeeva-karunya-ozhukkam",
+      "title": "Disciplina compassionevole verso gli esseri viventi",
+      "short": "Disciplina compassionevole",
+      "page": "https://sanmarkkamlife.org/it/jeeva-karunya-ozhukkham-it/",
+      "source": "Jeeva Karunya Ozhukkham/Disciplina-compassionevole-jeeva-karunya-ozhukkam-it.docx"
+    },
+    {
+      "id": "vyakhyanangal",
+      "title": "Le grandi spiegazioni filosofiche di Vallalar",
+      "short": "Le grandi spiegazioni",
+      "page": "https://sanmarkkamlife.org/it/le-grandi-spiegazioni-filosofiche-di-vallalar/",
+      "source": "Vyakhyanangal/Le-grandi-spiegazioni-filosofiche-di-Vallalar-Vyakhyanangal-it.docx"
+    },
+    {
+      "id": "siru-vyakhyanangal",
+      "title": "Spiegazioni classiche e commenti minori",
+      "short": "Commenti minori",
+      "page": "https://sanmarkkamlife.org/it/spiegazioni-classiche-e-commenti-minori/",
+      "source": "SiruVyakh/Spiegazioni-classiche-e-commenti-minori-Siru-Vyakhyanangal-it.docx"
+    },
+    {
+      "id": "thirumugangal",
+      "title": "Le lettere sacre di Vallalar",
+      "short": "Le lettere sacre",
+      "page": "https://sanmarkkamlife.org/it/le-lettere-sacre-di-vallalar/",
+      "source": "Thirumugangal/Le-lettere-sacre-di-Vallalar-Thirumugangal-it.docx"
+    },
+    {
+      "id": "azhaippugal",
+      "title": "Inviti, annunci e direttive sacre",
+      "short": "Inviti e direttive",
+      "page": "https://sanmarkkamlife.org/it/inviti-annunci-e-direttive-sacre/",
+      "source": "Azhaippugal/Inviti-annunci-e-direttive-sacre-Azhaippugal-it.docx"
+    },
+    {
+      "id": "manu-murai",
+      "title": "La giustizia di re Manu",
+      "short": "La giustizia di re Manu",
+      "page": "https://sanmarkkamlife.org/it/la-giustizia-di-re-manu/",
+      "source": "Manu/La-giustizia-di-re-Manu-Manu-Murai-Kanda-Vasagam-it.docx"
+    },
+    {
+      "id": "personal-conduct",
+      "title": "Le regole di Vallalar per la pratica quotidiana",
+      "short": "La pratica quotidiana",
+      "page": "https://sanmarkkamlife.org/it/le-regole-di-vallalar-per-la-pratica-quotidiana/",
+      "source": "NithyaKarma/Le-regole-di-Vallalar-per-la-pratica-quotidiana-Nithya-Karma-Vidhi-it.docx"
+    }
+  ]
+}

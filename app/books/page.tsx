@@ -4,8 +4,8 @@ import Link from "next/link";
 import BookMeaning from "@/components/BookMeaning";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
-import { BOOK_LANG, editionLabel, type Key, useI18n } from "@/lib/i18n";
-import { catalog, collections } from "@/lib/data";
+import { editionLabel, type Key, useI18n } from "@/lib/i18n";
+import { useBooks } from "@/lib/books";
 
 const blurbs: Record<string, Key> = {
   "Thiru Arutpa": "books.arutpa",
@@ -15,6 +15,7 @@ const blurbs: Record<string, Key> = {
 export default function Books() {
   const i18n = useI18n();
   const { t, tn } = i18n;
+  const { catalog, collections, textLang } = useBooks();
   return (
     <>
       <Header title={t("books.title")} sub={t("books.sub")} />
@@ -41,8 +42,8 @@ export default function Books() {
                   <li key={b.id}>
                     <Link href={`/book?b=${b.id}`} className="card flex items-center gap-3 p-4 text-ink no-underline">
                       <div className="min-w-0 flex-1">
-                        <div className="font-bold leading-snug" lang={BOOK_LANG}>{b.title}</div>
-                        <BookMeaning id={b.id} className="text-sm" />
+                        <div className="font-bold leading-snug" lang={textLang(b.id)}>{b.title}</div>
+                        <BookMeaning id={b.id} titleLang={textLang(b.id)} className="text-sm" />
                         <div className="font-read italic text-gold" lang="ta-Latn">{b.romanTitle}</div>
                         <div className="font-tamil text-sm text-muted" lang="ta">
                           {b.tamilTitle}

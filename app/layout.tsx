@@ -4,6 +4,7 @@ import "./globals.css";
 import BottomNav from "@/components/BottomNav";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import { LanguageProvider } from "@/lib/i18n";
+import { BooksProvider } from "@/lib/books";
 import { langScript } from "@/lib/locales";
 import { PrefsProvider, noFlashScript } from "@/lib/prefs";
 
@@ -43,10 +44,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <LanguageProvider>
-          <PrefsProvider>
-            <div className="pb-nav">{children}</div>
-            <BottomNav />
-          </PrefsProvider>
+          <BooksProvider>
+            <PrefsProvider>
+              <div className="pb-nav">{children}</div>
+              <BottomNav />
+            </PrefsProvider>
+          </BooksProvider>
         </LanguageProvider>
         <ServiceWorkerRegister />
       </body>

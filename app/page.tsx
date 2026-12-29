@@ -3,22 +3,26 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";
-import { BOOK_LANG, useI18n } from "@/lib/i18n";
-import { catalog, loadDaily, passageHref, verseOfTheDay } from "@/lib/data";
+import { useI18n } from "@/lib/i18n";
+import { useBooks, useDaily } from "@/lib/books";
+import { passageHref, sectionTitle, verseOfTheDay } from "@/lib/data";
+import EditionMark from "@/components/EditionMark";
 import { usePrefs } from "@/lib/prefs";
 import { shareText } from "@/lib/share";
 import { shareBase } from "@/lib/native";
 import { type LastRead, lastReadHref, loadLastRead } from "@/lib/lastRead";
+import { DEFAULT_LANG } from "@/lib/locales";
 import { FEEDBACK_URL } from "@/lib/links";
 import JourneyCard from "@/components/JourneyCard";
 import RateCard from "@/components/RateCard";
-import type { DailyVerse } from "@/lib/types";
 
 export default function Home() {
   const { settings, bookmarks } = usePrefs();
   const { t, tn, date } = useI18n();
-  const [verse, setVerse] = useState<DailyVerse | null>(null);
-  const [failed, setFailed] = useState(false);
+  const { catalog, book, textLang } = useBooks();
+  const { data: pool, failed } = useDaily();
+  const verse = pool && verseOfTheDay(pool);
+  const verseLang = verse ? (verse.lang ?? DEFAULT_LANG) : undefined;
   const [toast, setToast] = useState("");
   const [last, setLast] = useState<LastRead | null>(null);
   const [now, setNow] = useState<Date | null>(null); // the page is built on another day than it is read
@@ -26,8 +30,11 @@ export default function Home() {
   useEffect(() => {
     setNow(new Date());
     setLast(loadLastRead());
-    loadDaily().then((pool) => setVerse(verseOfTheDay(pool))).catch(() => setFailed(true));
   }, []);
+
+  // the place last read, named in the language the app has now
+  const lastBook = last && book(last.book);
+  const lastSection = lastBook?.toc.find((w) => w.id === last?.w)?.sections.find((s) => s.id === last?.s);
 
   const share = async () => {
     if (!verse) return;
@@ -78,8 +85,9 @@ export default function Home() {
                   ))}
                 </div>
               )}
-              <blockquote className="reading font-read text-[1.15em] leading-relaxed" lang={BOOK_LANG}>“{verse.translation}”</blockquote>
-              <p className="mt-3 text-sm text-muted">{t("home.author")}, <span lang={BOOK_LANG}>{verse.ref}</span></p>
+              <blockquote className="reading font-read text-[1.15em] leading-relaxed" lang={verseLang}>“{verse.translation}”</blockquote>
+              <p className="mt-3 text-sm text-muted">{t("home.author")}, <span lang={verseLang}>{verse.ref}</span></p>
+              {verseLang !== DEFAULT_LANG && <EditionMark edition={book(verse.book)?.edition} />}
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 <button onClick={share} className="btn-gold">
                   <Icon name="share" className="h-4 w-4" /> {t("home.share")}
@@ -104,7 +112,7 @@ export default function Home() {
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-xs font-bold uppercase tracking-wider text-gold">{t("home.continue")}</span>
-            <span className="block truncate font-bold" lang={BOOK_LANG}>{last.label}</span>
+            <span className="block truncate font-bold" lang={lastSection ? textLang(last.book) : DEFAULT_LANG}>{lastSection ? `${lastBook!.short}, ${sectionTitle(lastSection)}` : last.label}</span>
           </span>
           <Icon name="next" className="h-5 w-5 shrink-0 text-muted" />
         </Link>

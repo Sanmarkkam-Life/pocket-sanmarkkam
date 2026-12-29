@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "@/components/Header";
 import LanguageChoice from "@/components/LanguageChoice";
 import LayerToggles from "@/components/LayerToggles";
-import { bookUrl, catalog, catalogGenerated } from "@/lib/data";
+import { useBooks } from "@/lib/books";
 import { useI18n } from "@/lib/i18n";
 import { FEEDBACK_URL } from "@/lib/links";
 import { TEXT_SIZES, type Theme, usePrefs } from "@/lib/prefs";
@@ -12,12 +12,15 @@ import { TEXT_SIZES, type Theme, usePrefs } from "@/lib/prefs";
 export default function Settings() {
   const { settings, set } = usePrefs();
   const { t: text, rich, date } = useI18n();
+  const { catalog, files, generated } = useBooks();
   const [save, setSave] = useState<{ done: number; state: "idle" | "saving" | "done" | "failed" }>({ done: 0, state: "idle" });
+
+  // another language, other files
+  useEffect(() => setSave({ done: 0, state: "idle" }), [files]);
 
   // Fetch every book (and search) once; the service worker keeps them, so they read offline.
   const saveAll = async () => {
     setSave({ done: 0, state: "saving" });
-    const files = [...catalog.map((b) => bookUrl(b.id)), "/data/search.json", "/data/daily.json"];
     let done = 0;
     try {
       for (const f of files) {
@@ -76,7 +79,7 @@ export default function Settings() {
           <h2 className="font-extrabold">{text("settings.offline")}</h2>
           <p className="mt-1 text-sm text-muted">{text("settings.offlineText", { n: catalog.length })}</p>
           <button onClick={saveAll} disabled={save.state === "saving"} className="btn-gold mt-3">
-            {save.state === "saving" ? text("settings.saving", { done: save.done, all: catalog.length + 2 }) : save.state === "done" ? text("settings.saved") : text("settings.saveAll")}
+            {save.state === "saving" ? text("settings.saving", { done: save.done, all: files.length }) : save.state === "done" ? text("settings.saved") : text("settings.saveAll")}
           </button>
           {save.state === "failed" && <p className="mt-2 text-sm text-muted">{text("settings.stopped")}</p>}
           <p className="mt-3 text-xs text-muted">{text("settings.offlineNote")}</p>
@@ -101,7 +104,7 @@ export default function Settings() {
               </a>
             ))}
           </p>
-          <p className="mt-2">{text("settings.version", { date: date(`${catalogGenerated}T12:00:00`, { day: "numeric", month: "long", year: "numeric" }) })}</p>
+          <p className="mt-2">{text("settings.version", { date: date(`${generated}T12:00:00`, { day: "numeric", month: "long", year: "numeric" }) })}</p>
         </section>
       </main>
     </>

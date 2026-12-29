@@ -5,8 +5,9 @@ import { useState } from "react";
 import BookMeaning from "@/components/BookMeaning";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
-import { BOOK_LANG, type Key, useI18n } from "@/lib/i18n";
-import { catalogBook } from "@/lib/data";
+import { type Key, useI18n } from "@/lib/i18n";
+import { DEFAULT_LANG } from "@/lib/locales";
+import { ownBook } from "@/lib/data";
 import { audiobooks, chantSections, type Chant } from "@/lib/links";
 
 const PlayIcon = () => (
@@ -102,7 +103,7 @@ export default function Audio() {
             <p className="mb-4 text-sm text-muted">{text("audio.booksText")}</p>
             <ul className="space-y-3">
               {audiobooks.map((a) => {
-                const book = catalogBook(a.book);
+                const book = ownBook(a.book);
                 const open = playing === a.src;
                 return (
                   <li key={a.src} className="card p-4">
@@ -111,8 +112,8 @@ export default function Audio() {
                         {open ? <Icon name="close" className="h-5 w-5" /> : <PlayIcon />}
                       </button>
                       <div className="min-w-0 flex-1">
-                        <div className="font-bold leading-snug" lang={BOOK_LANG}>{a.title}</div>
-                        <BookMeaning id={a.book} className="text-sm text-muted" />
+                        <div className="font-bold leading-snug" lang={DEFAULT_LANG}>{a.title}</div>
+                        <BookMeaning id={a.book} titleLang={DEFAULT_LANG} className="text-sm text-muted" />
                         {a.note && <div className="text-xs text-muted">{text(a.note)}</div>}
                         {book && (
                           <Link href={`/book?b=${book.id}`} className="text-sm no-underline">

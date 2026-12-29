@@ -12,7 +12,8 @@ export type Settings = {
   showTranslit: boolean;
   showCommentary: boolean;
 };
-export type Bookmark = { book: string; id: string; ref: string; text: string; at: number };
+/** ref and text as they were when saved, in the language lang (none: our own books). */
+export type Bookmark = { book: string; id: string; ref: string; text: string; lang?: string; at: number };
 
 const SETTINGS_KEY = "pocket_settings_v1";
 const BOOKMARKS_KEY = "pocket_bookmarks_v1";

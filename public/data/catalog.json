@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26",
+ "generated": "2026-12-29",
  "books": [
   {
    "id": "agaval",
@@ -159,7 +159,7 @@
        "id": "1",
        "number": "001",
        "title": "Praise of the Holy Feet",
-       "translit": "Tiruvaṭip Pukaḻchsi",
+       "translit": "Tiruvaṭip Pukaḻcci",
        "tamil": "திருவடிப் புகழ்ச்சி",
        "count": 32
       },
@@ -565,9 +565,9 @@
       {
        "id": "41",
        "number": "041",
-       "title": "Discarding Vain Deeds",
-       "translit": "Avattoḻiṟ Kalaisal",
-       "tamil": "அவத்தொழிற் கலைசல்",
+       "title": "Wearying Oneself in Vain Deeds",
+       "translit": "Avattoḻiṟku Alaisal",
+       "tamil": "அவத்தொழிற்கு அலைசல்",
        "count": 10
       },
       {
@@ -2800,7 +2800,7 @@
       {
        "id": "27",
        "number": "075",
-       "title": "The Foster-mother's Speech",
+       "title": "The Mother Speaks",
        "translit": "Naṟṟāy Kūṟal",
        "tamil": "நற்றாய் கூறல்",
        "count": 10

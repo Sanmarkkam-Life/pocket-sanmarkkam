@@ -29,6 +29,7 @@ export type Section = {
 export type Work = { id: string; title: string; translit: string; tamil: string; sections: Section[] };
 
 export type Book = {
+  lang?: string; // only in translations (public/data/<lang>/); our own books have none
   id: string;
   collection: string;
   title: string;
@@ -52,6 +53,7 @@ export type CatalogBook = Omit<Book, "intro" | "works" | "glossary" | "exported"
 };
 
 export type DailyVerse = {
+  lang?: string; // as in Book
   book: string;
   id: string;
   ref: string;

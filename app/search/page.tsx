@@ -4,14 +4,17 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import Header from "@/components/Header";
-import { BOOK_LANG, useI18n } from "@/lib/i18n";
-import { catalog, loadSearch, passageHref } from "@/lib/data";
+import { useI18n } from "@/lib/i18n";
+import { useBooks, useSearchIndex } from "@/lib/books";
+import { passageHref } from "@/lib/data";
 import type { SearchRow } from "@/lib/types";
 
-// Search ignores case and accents, so "jothi", "Jōti" and "JOTHI" all match.
+// Search ignores case and accents, so "jothi", "Jōti" and "JOTHI" all match,
+// and a phone's curly apostrophe finds a straight one (l’anima, l'anima).
 // Character by character, so the folded text keeps the same length (Tamil is left untouched).
 const fold = (s: string) =>
   Array.from(s, (ch) => {
+    if (ch === "’" || ch === "‘") return "'";
     const c = ch.charCodeAt(0);
     return c > 0x7f && c < 0x2000 && (c < 0x0b80 || c > 0x0bff) ? ch.normalize("NFD")[0] : ch;
   })
@@ -49,13 +52,9 @@ function Search() {
   const router = useRouter();
   const [q, setQ] = useState(params.get("q") ?? "");
   const [book, setBook] = useState(params.get("in") ?? "");
-  const [rows, setRows] = useState<SearchRow[] | null>(null);
-  const [error, setError] = useState(false);
+  const { catalog, textLang } = useBooks();
+  const { data: rows, failed: error } = useSearchIndex();
   const { t: text, tn } = useI18n();
-
-  useEffect(() => {
-    loadSearch().then(setRows).catch(() => setError(true));
-  }, []);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -100,7 +99,7 @@ function Search() {
           <select value={book} onChange={(e) => setBook(e.target.value)} className="w-full rounded-full border border-line bg-card px-4 py-2 text-sm text-ink" aria-label={text("search.in")}>
             <option value="">{text("search.all")}</option>
             {catalog.map((b) => (
-              <option key={b.id} value={b.id} lang={BOOK_LANG}>
+              <option key={b.id} value={b.id} lang={textLang(b.id)}>
                 {b.title}
               </option>
             ))}
@@ -119,8 +118,8 @@ function Search() {
             return (
               <li key={r[0] + r[1]}>
                 <Link href={passageHref(r[0], r[1])} className="card block p-4 text-ink no-underline">
-                  <div className="mb-1 text-xs font-bold text-gold" lang={BOOK_LANG}>{r[2]}</div>
-                  <p className={`text-[0.95rem] leading-relaxed ${inTranslation ? "font-read" : "font-tamil"}`} lang={inTranslation ? BOOK_LANG : "ta"}>
+                  <div className="mb-1 text-xs font-bold text-gold" lang={textLang(r[0])}>{r[2]}</div>
+                  <p className={`text-[0.95rem] leading-relaxed ${inTranslation ? "font-read" : "font-tamil"}`} lang={inTranslation ? textLang(r[0]) : "ta"}>
                     {snippet(inTranslation ? r[3] : r[4], terms).map((p, i) => (p.m ? <mark key={i}>{p.t}</mark> : <span key={i}>{p.t}</span>))}
                   </p>
                 </Link>

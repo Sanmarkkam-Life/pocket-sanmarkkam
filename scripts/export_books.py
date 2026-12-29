@@ -1,7 +1,10 @@
 """Export the PUBLISHED books in ..\\04 Publications into one clean data file per book.
 
-    py scripts\\export_books.py            # export every book in scripts\\books.json
-    py scripts\\export_books.py book-3     # export one book
+    py -X utf8 scripts\\export_books.py            # export every book in scripts\\books.json
+    py -X utf8 scripts\\export_books.py book-3     # export one book
+    py -X utf8 scripts\\export_books.py --lang it --allow-review
+                                                  # the translated books in scripts\\books.it.json
+    --pubs <folder>   where 04 Publications is, when it is not beside this folder or on I:
 
 Reads each book's finished Word file (read only: nothing in 04 Publications is
 ever changed) and writes, inside this folder:
@@ -18,27 +21,63 @@ Only the Python standard library is used, so nothing has to be installed.
 A book is refused if its edition line is missing, below 1.0, or says Review
 Draft, or if its file name says DRAFT (unless books.json explains why with
 "allowDraftName"). Books marked "pending" in books.json are skipped.
+
+With --lang the same parser reads the translated books, with the words of that language
+(TRADUZIONE, COMMENTO...) from books.<lang>.json, and writes public/data/<lang>/ in the same
+shape. A passage has the same id in every language: that is checked against public/data by the
+Tamil text, and every difference is listed in scripts/export-report.<lang>.md. Only there,
+--allow-review also takes a review edition (0.9); our own books are never exported below 1.0.
 """
+import argparse
 import html
 import json
 import re
 import sys
 import zipfile
 from datetime import date
+from difflib import SequenceMatcher, ndiff
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
-PUBS = ROOT.parent / "04 Publications"
+PUBS = next((p for p in (ROOT.parent / "04 Publications",
+                         Path(r"I:\My Drive\Sanmarkkam Life International\04 Publications")) if p.exists()),
+            ROOT.parent / "04 Publications")
 OUT = ROOT / "public" / "data"
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
 TAMIL = re.compile(r"[஀-௿]")
 LATIN = re.compile(r"[A-Za-zÀ-ɏḀ-ỿ]")
-LABEL = re.compile(r"^\s*(TRANSLATION|COMMENTARY|EDITOR'S NOTE|NOTE)\s*[–—-]\s*", re.I)
-EDITION = re.compile(r"Edition (\d+)\.(\d+),\s*([A-Z][a-z]+ \d{4})")
-SKIP_H1 = re.compile(r"^(DISCLAIMER|ABOUT THE AUTHOR|CONTENTS)$", re.I)
-END_H1 = re.compile(r"^ABOUT SANMARKKAM LIFE", re.I)
+
+
+class Words:
+    """What the headings and labels are called in the books of one language ("words" in books.<lang>.json)."""
+
+    def __init__(self, w=None):
+        self.own = w is None  # our own books
+        w = w or {"translation": "TRANSLATION", "commentary": "COMMENTARY", "note": "EDITOR'S NOTE|NOTE",
+                  "edition": "Edition", "review": "review draft", "skip": "DISCLAIMER|ABOUT THE AUTHOR|CONTENTS",
+                  "end": "ABOUT SANMARKKAM LIFE", "glossary": "GLOSSARY", "introduction": "INTRODUCTION",
+                  "context": "NOTE ON CONTEXT", "part": "PART [IVXLC]+", "songs": "SONGS OF GRACE", "book": "BOOK",
+                  "notTranslit": "Editor|Note|To |From "}
+        self.label = re.compile(rf"^\s*({w['translation']}|{w['commentary']}|{w['note']})\s*[–—-]\s*", re.I)
+        self.translation, self.commentary = w["translation"], w["commentary"]
+        self.edition = re.compile(rf"{w['edition']} (\d+)\.(\d+)(?: \([^)]*\))?,\s*(\w+) (\d{{4}})")
+        self.review = w["review"].lower()
+        self.months = w.get("months")
+        self.skip = re.compile(rf"^({w['skip']})$", re.I)
+        self.end = re.compile(rf"^{w['end']}", re.I)
+        self.glossary = re.compile(rf"^{w['glossary']}$", re.I)
+        self.introduction = w["introduction"]
+        self.context = w["context"]
+        self.part = re.compile(w["part"], re.I)
+        self.songs, self.book = re.compile(rf"{w['songs']}$", re.I), re.compile(rf"{w['book']} [IVX]+$", re.I)
+        self.songs_title = f"{w['songsTitle']}, {w['book'].capitalize()}" if "songsTitle" in w else "Songs of Grace, Book"
+        self.not_translit = re.compile(rf"^({w['notTranslit']})")
+
+
+WORDS = Words()
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 SMALL = {"a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "into", "of", "on", "or", "the", "to", "with", "without", "not", "nor", "so", "yet", "upon"}
 
 
@@ -89,7 +128,7 @@ def to_html(runs, strip_label=False):
     if strip_label:
         # drop the "TRANSLATION – " label, which may span several runs
         joined = "".join(t for t, _, _ in text_runs)
-        m = LABEL.match(joined)
+        m = WORDS.label.match(joined)
         cut = m.end() if m else 0
         trimmed = []
         for t, i, b in text_runs:
@@ -158,9 +197,56 @@ def table_rows(tbl):
 
 # ---------- titles ----------
 
+class Casing:
+    """Gives a heading printed in capitals its normal letters, for languages that do not write Titles Like This.
+
+    First as the book's web page writes the same heading; else word by word, as the book's own text writes them.
+    """
+
+    def __init__(self, page, doc):
+        key = self.key
+        self.page = {}
+        if page:
+            for t in re.findall(r">([^<>]+)<", page.read_text(encoding="utf-8")):
+                t = re.sub(r"\s+", " ", html.unescape(t)).strip()
+                t = re.sub(r"^\d+\.\s*|\s*\($", "", t)
+                if t and len(t) < 250 and t != t.upper():
+                    self.page.setdefault(key(t), t)
+        seen = {}
+        for p in doc.iter(f"{W}p"):
+            t = plain(para_runs(p))
+            if t != t.upper():
+                for m in re.finditer(r"(?<=[^\W\d_][ '’])[^\W\d_]+", t):  # not the first word of a sentence
+                    if len(m[0]) == 1 or m[0] != m[0].upper():
+                        forms = seen.setdefault(m[0].lower(), {})
+                        forms[m[0]] = forms.get(m[0], 0) + 1
+        self.words = {w: max(f, key=f.get) for w, f in seen.items()}
+        self.guessed = []  # headings the web page does not have
+
+    @staticmethod
+    def key(t):
+        return re.sub(r"\s+", " ", t.replace("’", "'")).strip().upper()
+
+    def __call__(self, s):
+        if self.key(s) in self.page:
+            return self.page[self.key(s)]
+        m = re.match(r"([^(]+)( \([^)]*[\u0B80-\u0BFF][^)]*\).*)$", s)  # NAME (Tamil name)
+        if m:
+            return self(m[1]) + m[2]
+        out = re.sub(r"[^\W\d_]+", lambda m: self.words.get(m[0].lower(), m[0].lower()), s)
+        out = re.sub(r"[^\W\d_]", lambda m: m[0].upper(), out, count=1)
+        self.guessed.append(out)
+        return out
+
+
+CASING = None
+
+
 def title_case(s):
     if not s or s != s.upper():
         return s
+    if CASING:
+        return CASING(s)
     words = s.lower().split(" ")
     out = []
     for i, w in enumerate(words):
@@ -176,7 +262,7 @@ def title_case(s):
 def split_heading(text):
     """'001. THE TITLE - Translit - தமிழ்' -> number, title, translit, tamil."""
     text = text.replace("–", "-").strip()
-    text = re.sub(r"\s*-\s*INTRODUCTION\s*$", "", text, flags=re.I)
+    text = re.sub(rf"\s*-\s*{WORDS.introduction}\s*$", "", text, flags=re.I)
     parts = [x.strip() for x in re.split(r"\s+-\s+", text) if x.strip()]
     # Tamil in brackets inside an English part: "4. DWELLING IN IGNORANCE (அஞ்ஞானத்திற் பயின்று)"
     bracketed = []
@@ -186,10 +272,11 @@ def split_heading(text):
             bracketed.append(m.group(1).strip())
             parts[i] = x[: m.start()].strip()
     # "PART I - TITLE" and "SONGS OF GRACE - BOOK III" belong together
-    if len(parts) > 1 and re.fullmatch(r"PART [IVXLC]+", parts[0], re.I):
-        parts[0:2] = [f"{title_case(parts[0])}: {title_case(parts[1])}"]
-    elif len(parts) > 1 and re.match(r"SONGS OF GRACE$", parts[0], re.I) and re.match(r"BOOK [IVX]+$", parts[1], re.I):
-        parts[0:2] = [f"Songs of Grace, Book {parts[1].split()[-1].upper()}"]
+    if len(parts) > 1 and WORDS.part.fullmatch(parts[0]):
+        part = title_case(parts[0]) if WORDS.own else re.sub(r"\b[ivxlc]+$", lambda m: m[0].upper(), parts[0].capitalize())
+        parts[0:2] = [f"{part}: {title_case(parts[1])}"]
+    elif len(parts) > 1 and WORDS.songs.match(parts[0]) and WORDS.book.match(parts[1]):
+        parts[0:2] = [f"{WORDS.songs_title} {parts[1].split()[-1].upper()}"]
     tamil = " ".join([x for x in parts if TAMIL.search(x)] + bracketed)
     rest = [x for x in parts if not TAMIL.search(x)]
     number = ""
@@ -198,7 +285,7 @@ def split_heading(text):
         if m:
             number, rest[0] = m.group(1), m.group(2)
     title = title_case(rest[0]) if rest else ""
-    translit = " - ".join(rest[1:])
+    translit = " - ".join(rest[1:] if WORDS.own else [title_case(x) for x in rest[1:]])
     return number, title, translit, tamil
 
 
@@ -266,29 +353,33 @@ def parse(meta, path):
         runs = para_runs(p)
         text = plain(runs)
         if not book.edition:
-            m = EDITION.search(text)
+            m = WORDS.edition.search(text)
             if m:
-                book.edition = {"major": int(m.group(1)), "minor": int(m.group(2)), "date": m.group(3),
-                                "line": text, "reviewDraft": "review draft" in text.lower()}
+                month = m.group(3)
+                if WORDS.months:  # the data always says "Edition 0.9, December 2026"; the app writes it in its language
+                    month = MONTHS[WORDS.months.index(month.lower())]
+                book.edition = {"major": int(m.group(1)), "minor": int(m.group(2)), "date": f"{month} {m.group(4)}",
+                                "line": text, "reviewDraft": WORDS.review in text.lower()}
         if style.startswith("TOC"):
             continue
 
         if style == "Heading1":
             if not text:
                 continue
-            if END_H1.match(text):
+            if WORDS.end.match(text):
                 state = "end"
                 continue
-            if re.match(r"^GLOSSARY$", text, re.I):
+            if WORDS.glossary.match(text):
                 state = "glossary"
                 continue
-            if SKIP_H1.match(text):
+            if WORDS.skip.match(text):
                 state = "front"
                 continue
             number, title, translit, tamil = split_heading(text)
-            is_intro = bool(re.search(r"INTRODUCTION\s*$|NOTE ON CONTEXT", text, re.I))
+            is_intro = bool(re.search(rf"{WORDS.introduction}\s*$|{WORDS.context}", text, re.I))
             if is_intro:
-                label = "Introduction" if re.fullmatch(r"\s*INTRODUCTION\s*", text, re.I) else title_case(text.split(" - ")[0]) if "NOTE ON CONTEXT" in text.upper() else f"Introduction: {title}"
+                word = WORDS.introduction.capitalize()
+                label = word if text.strip().upper() == WORDS.introduction else title_case(text.split(" - ")[0]) if WORDS.context in text.upper() else f"{word}: {title}"
                 essay = {"title": label, "paras": []}
                 book.intro.append(essay)
                 state = "essay"
@@ -343,15 +434,15 @@ def parse(meta, path):
             new_passage(text.rstrip("."))
             continue
 
-        label = LABEL.match(text)
+        label = WORDS.label.match(text)
         if label:
             if passage is None:
                 new_passage()
             kind_ = label.group(1).upper()
             body = to_html(runs, strip_label=True)
-            if kind_ == "TRANSLATION":
+            if kind_ == WORDS.translation:
                 field = "translation"
-            elif kind_ == "COMMENTARY":
+            elif kind_ == WORDS.commentary:
                 field = "commentary"
             else:
                 passage["note"].append(body)
@@ -371,7 +462,7 @@ def parse(meta, path):
 
         if all_italic(runs) and passage is not None and passage["tamil"] and not passage["translation"] \
                 and not passage["commentary"] and len(passage["translit"]) < len(passage["tamil"]) \
-                and not re.match(r"^(Editor|Note|To |From )", text):
+                and not WORDS.not_translit.match(text):
             passage["translit"].append(html.escape(text))
             continue
 
@@ -401,7 +492,7 @@ def parse(meta, path):
 
 # ---------- checks, output ----------
 
-def check(book, path):
+def check(book, path, allow_review=False):
     errs = []
     name = path.name
     if "DRAFT" in name.upper() and not book.meta.get("allowDraftName"):
@@ -409,7 +500,7 @@ def check(book, path):
     ed = book.edition
     if not ed:
         errs.append("no edition line found")
-    elif ed["major"] < 1 or ed["reviewDraft"]:
+    elif (ed["major"] < 1 or ed["reviewDraft"]) and not allow_review:
         errs.append(f"not a published edition: {ed['line']}")
     return errs
 
@@ -464,13 +555,83 @@ def strip(s):
     return html.unescape(TAG.sub("", s))
 
 
+def write_json(path, data, **how):
+    path.write_text(json.dumps(data, ensure_ascii=False, **(how or {"separators": (",", ":")})), encoding="utf-8")
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def passages(data):
+    """{id: (section, passage)} of a book's data."""
+    return {b["id"]: (s, b) for w in data["works"] for s in w["sections"] for b in s["blocks"] if b["type"] == "passage"}
+
+
+def compare(ours, theirs):
+    """Differences between a translated book and ours: (lines for the report, ids that now mean another passage)."""
+    a, b = passages(ours), passages(theirs)
+    out, moved = [], []
+    for name, ids in (("only in our book", set(a) - set(b)), ("only in the translation", set(b) - set(a))):
+        if ids:
+            out.append(f"{name}: {', '.join(sorted(ids))}")
+    letters = lambda p: "".join(TAMIL.findall(strip(" ".join(p["tamil"]))))
+    for k in a:
+        if k not in b:
+            continue
+        p, q = a[k][1], b[k][1]
+        x, y = letters(p), letters(q)
+        if x != y:
+            same = SequenceMatcher(None, x, y, autojunk=False).ratio()
+            lines = [d for d in ndiff(p["tamil"], q["tamil"]) if d[0] in "+-"]
+            out.append(f"{k}: the Tamil differs ({same:.0%} the same; - ours, + the translation): {' / '.join(lines)[:400]}")
+            if same < 0.6:
+                moved.append(k)
+        if p["n"] != q["n"]:
+            out.append(f"{k}: verse number {p['n'] or 'none'} in our book, {q['n'] or 'none'} in the translation")
+        for f in ("note", "translit", "translation", "commentary"):
+            if len(p.get(f, [])) != len(q.get(f, [])):
+                out.append(f"{k}: {f} has {len(p.get(f, []))} paragraph(s) in our book, {len(q.get(f, []))} in the translation")
+    other = lambda d: {(w["id"], s["id"]): [x["type"] for x in s["blocks"] if x["type"] != "passage"] for w in d["works"] for s in w["sections"]}
+    x, y = other(ours), other(theirs)
+    for k in sorted(set(x) | set(y), key=lambda k: (int(k[0]), int(k[1]))):
+        if x.get(k) != y.get(k):
+            out.append(f"section {'.'.join(k)}: other blocks {x.get(k)} in our book, {y.get(k)} in the translation")
+    for f in ("glossary", "intro"):
+        if len(ours[f]) != len(theirs[f]):
+            out.append(f"{f}: {len(ours[f])} entries in our book, {len(theirs[f])} in the translation")
+    return out, moved
+
+
 def main():
-    manifest = json.loads((ROOT / "scripts" / "books.json").read_text(encoding="utf-8"))
-    only = set(sys.argv[1:])
-    (OUT / "books").mkdir(parents=True, exist_ok=True)
-    catalog, daily, search, report = [], [], [], []
-    report.append(f"# Book export report, {date.today().isoformat()}\n")
-    report.append("Source: `..\\04 Publications` (read only). Output: `public\\data\\`.\n")
+    global WORDS, CASING
+    ap = argparse.ArgumentParser(description="Word files of the books -> public/data (see the top of this file)")
+    ap.add_argument("books", nargs="*", help="only these book ids (catalog, daily and search are then left alone)")
+    ap.add_argument("--lang", help="translated books, listed in scripts/books.<lang>.json")
+    ap.add_argument("--allow-review", action="store_true", help="also take a review edition (0.9); only with --lang")
+    ap.add_argument("--pubs", type=Path, help="the 04 Publications folder")
+    args = ap.parse_args()
+    lang, only = args.lang, set(args.books)
+    if args.allow_review and not lang:
+        ap.error("--allow-review is only for translated books: ours are never exported below Edition 1.0")
+
+    ours = read_json(ROOT / "scripts" / "books.json")
+    manifest, pubs, out = ours, args.pubs or PUBS, OUT
+    if lang:
+        manifest = read_json(ROOT / "scripts" / f"books.{lang}.json")
+        pubs, out = args.pubs or Path(manifest["folder"]), OUT / lang
+        WORDS = Words(manifest["words"])
+        order = [m["id"] for m in ours["books"]]
+        base = {m["id"]: m for m in ours["books"]}
+        manifest["books"] = sorted(({**{k: base[m["id"]][k] for k in ("collection", "tamilTitle", "romanTitle")}, **m}
+                                    for m in manifest["books"]), key=lambda m: order.index(m["id"]))
+    (out / "books").mkdir(parents=True, exist_ok=True)
+    today = date.today().isoformat()
+    catalog, daily, search, report, problems = [], [], [], [], []
+    readable = {}  # every passage as it would stand in daily.json
+    report.append(f"# Book export report{f' ({lang})' if lang else ''}, {today}\n")
+    report.append(f"Source: `{pubs if lang else '..' + chr(92) + '04 Publications'}` (read only). Output: `public\\data\\{lang + chr(92) if lang else ''}`.\n")
+    files = []  # written at the end, when every book is in order
 
     for meta in manifest["books"]:
         if only and meta["id"] not in only:
@@ -478,31 +639,41 @@ def main():
         if meta.get("pending"):
             report.append(f"- **{meta['title']}**: SKIPPED (pending: {meta['pending']})")
             continue
-        path = PUBS / meta["source"]
+        path = pubs / meta["source"]
         if not path.exists():
-            report.append(f"- **{meta['title']}**: MISSING FILE `{meta['source']}`")
+            problems.append(f"- **{meta['title']}**: MISSING FILE `{meta['source']}`")
             continue
+        if lang:
+            page = next(iter(sorted((path.parent / "web").glob("*page.html"))), None)
+            CASING = Casing(page, ET.fromstring(zipfile.ZipFile(path).read("word/document.xml")))
         book = parse(meta, path)
-        errs = check(book, path)
+        errs = check(book, path, args.allow_review)
         if errs:
-            report.append(f"- **{meta['title']}**: REFUSED ({'; '.join(errs)})")
+            problems.append(f"- **{meta['title']}**: REFUSED ({'; '.join(errs)})")
             continue
         stats = clean_work(book)
         data = {
             "id": meta["id"], "collection": meta["collection"], "title": meta["title"], "short": meta["short"],
             "tamilTitle": meta["tamilTitle"], "romanTitle": meta["romanTitle"], "page": meta["page"],
             "edition": f"Edition {book.edition['major']}.{book.edition['minor']}, {book.edition['date']}",
-            "exported": date.today().isoformat(),
+            "exported": today,
             "intro": book.intro, "works": book.works, "glossary": book.glossary,
         }
-        (OUT / "books" / f"{meta['id']}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        if lang:
+            data = {"lang": lang, **data}
+        file = out / "books" / f"{meta['id']}.json"
+        if file.exists():  # an unchanged book keeps its file as it is
+            old = read_json(file)
+            if {**old, "exported": today} == data:
+                data["exported"] = old["exported"]
+        files.append((file, data))
 
         toc = []
         for w in book.works:
             toc.append({"id": w["id"], "title": w["title"], "translit": w["translit"], "tamil": w["tamil"],
                         "sections": [{"id": s["id"], "number": s["number"], "title": s["title"], "translit": s["translit"], "tamil": s["tamil"],
                                       "count": sum(1 for b in s["blocks"] if b["type"] == "passage")} for s in w["sections"]]})
-        catalog.append({k: data[k] for k in ("id", "collection", "title", "short", "tamilTitle", "romanTitle", "page", "edition")}
+        catalog.append({k: data[k] for k in ("lang", "id", "collection", "title", "short", "tamilTitle", "romanTitle", "page", "edition") if k in data}
                        | {"passages": stats["passages"], "hasIntro": bool(book.intro), "glossary": len(book.glossary), "toc": toc})
 
         for w in book.works:
@@ -515,51 +686,86 @@ def main():
                     search.append([meta["id"], b["id"], ref, tr, " ".join(strip(x) for x in b["tamil"])])
                     prose = meta["collection"] != "Thiru Arutpa"
                     first = b["id"].endswith(".1") and sum(1 for x in s["blocks"] if x["type"] == "passage") > 1
-                    if b["tamil"] and (120 if prose else 60) <= len(tr) <= 420 and b.get("commentary") \
-                            and stands_alone(tr) and not (prose and first) and "[" not in tr \
-                            and not re.search(r"Tiruchitrambalam|Thiru Chitrambalam|Sivamayam|^Part |Commentary on", tr):
-                        daily.append({"book": meta["id"], "id": b["id"], "ref": ref, "tamil": b["tamil"],
-                                      "translit": b.get("translit", []), "translation": tr})
+                    verse = {"book": meta["id"], "id": b["id"], "ref": ref, "tamil": b["tamil"],
+                             "translit": b.get("translit", []), "translation": tr}
+                    if lang:
+                        verse = {"lang": lang, **verse}
+                    if tr and b["tamil"]:
+                        readable[(meta["id"], b["id"])] = verse
+                    if (b["tamil"] and (120 if prose else 60) <= len(tr) <= 420 and b.get("commentary")
+                                and stands_alone(tr) and not (prose and first) and "[" not in tr
+                                and not re.search(r"Tiruchitrambalam|Thiru Chitrambalam|Sivamayam|^Part |Commentary on", tr)):
+                        daily.append(verse)
 
-        size = (OUT / "books" / f"{meta['id']}.json").stat().st_size
         report.append(f"- **{meta['title']}** ({data['edition']}): {len(book.works)} work(s), "
                       f"{sum(len(w['sections']) for w in book.works)} sections, {stats['passages']} passages, "
                       f"{stats['tables']} tables, {len(book.glossary)} glossary entries, {len(book.intro)} intro(s), "
-                      f"{size // 1024} KB. Without translation: {stats['noTranslation']}, without commentary: "
+                      f"{len(json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode()) // 1024} KB. "
+                      f"Without translation: {stats['noTranslation']}, without commentary: "
                       f"{stats['noCommentary']}, without Tamil: {stats['noTamil']}.")
+        if lang:
+            mine = read_json(OUT / "books" / f"{meta['id']}.json")
+            lines, moved = compare(mine, data)
+            report.append(f"  - Our book: {len(passages(mine))} passages ({mine['edition']}). " + ("Differences:" if lines else "Same passages, same Tamil."))
+            report += [f"    - {x}" for x in lines]
+            if CASING.guessed:
+                report.append(f"    - capitals set word by word (not on the web page): {'; '.join(CASING.guessed)}")
+            if moved:
+                problems.append(f"- **{meta['title']}**: these ids would now open ANOTHER passage than in our book: "
+                                f"{', '.join(moved[:20])}{' …' if len(moved) > 20 else ''}. A section or verse is missing or added in the Word file.")
 
+    if problems:
+        print("\n".join(report + ["", "NOTHING WAS WRITTEN:"] + problems))
+        sys.exit(1)
+    for file, data in files:
+        write_json(file, data)
     if not only:
-        (OUT / "catalog.json").write_text(json.dumps({"generated": date.today().isoformat(), "books": catalog},
-                                                     ensure_ascii=False, indent=1), encoding="utf-8")
-        # an even spread across the books, so the verse of the day is not always from the longest one
-        by_book = {}
-        for d in daily:
-            by_book.setdefault(d["book"], []).append(d)
-        spread, i = [], 0
-        while any(by_book.values()):
-            for k in list(by_book):
-                lst = by_book[k]
-                if lst:
-                    step = max(1, len(lst) // 40)
-                    spread.append(lst.pop(0))
-                    del lst[:step - 1]
-            i += 1
-        # a new edition must not change which verses are shown: keep the current ones, with their new text
-        now = {(d["book"], d["id"]): d for d in daily}
-        old = OUT / "daily.json"
-        kept = [(d["book"], d["id"]) for d in json.loads(old.read_text(encoding="utf-8"))] if old.exists() else []
-        kept = [k for k in kept if k in now]
-        spread = [now[k] for k in kept] + [d for d in spread if (d["book"], d["id"]) not in set(kept)]
-        spread = spread[:366]  # a year of days, balanced across the books
-        (OUT / "daily.json").write_text(json.dumps(spread, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        (OUT / "search.json").write_text(json.dumps(search, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        write_json(out / "catalog.json", {"generated": today, "books": catalog}, indent=1)
+        if lang:
+            # the same passages on the same days as in our books; a book without a translation keeps our text
+            spread = [readable.get((d["book"], d["id"]), d) for d in read_json(OUT / "daily.json")]
+            done = {m["id"] for m in catalog}
+            search += [r for r in read_json(OUT / "search.json") if r[0] not in done]
+            left = [m["title"] for m in ours["books"] if m["id"] not in done]
+            report.append(f"\nShown from our books, with a note: {', '.join(left) or 'none'}.")
+        else:
+            # an even spread across the books, so the verse of the day is not always from the longest one
+            by_book = {}
+            for d in daily:
+                by_book.setdefault(d["book"], []).append(d)
+            spread = []
+            while any(by_book.values()):
+                for k in list(by_book):
+                    lst = by_book[k]
+                    if lst:
+                        step = max(1, len(lst) // 40)
+                        spread.append(lst.pop(0))
+                        del lst[:step - 1]
+            # a new edition must not change which verse is shown on which day: the chosen ones keep their place
+            old = out / "daily.json"
+            chosen = [(d["book"], d["id"]) for d in read_json(old)] if old.exists() else []
+            fit = {(d["book"], d["id"]) for d in daily}
+            rest = [d for d in spread if (d["book"], d["id"]) not in set(chosen)]
+            for k in chosen:
+                if k not in fit:
+                    report.append(f"\nVerse of the day {k[0]} {k[1]}: "
+                                  + ("kept, but its new text no longer meets the rule (length, opening words)." if k in readable else "gone, replaced."))
+            spread = [readable[k] if k in readable else rest.pop(0) for k in chosen] + rest
+            spread = spread[:366]  # a year of days, balanced across the books
+        write_json(out / "daily.json", spread)
+        write_json(out / "search.json", search)
         report.append(f"\nVerse-of-the-day pool: {len(spread)} passages. Search index: {len(search)} passages, "
-                      f"{(OUT / 'search.json').stat().st_size // 1024} KB.")
-        report.append("\nLeft out on purpose (books.json \"excluded\"):")
-        for k, v in manifest.get("excluded", {}).items():
-            report.append(f"- {k}: {v}")
-        (ROOT / "scripts" / "export-report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+                      f"{(out / 'search.json').stat().st_size // 1024} KB.")
+        if manifest.get("excluded"):
+            report.append("\nLeft out on purpose (books.json \"excluded\"):")
+            for k, v in manifest["excluded"].items():
+                report.append(f"- {k}: {v}")
+        (ROOT / "scripts" / f"export-report{'.' + lang if lang else ''}.md").write_text("\n".join(report) + "\n", encoding="utf-8")
     print("\n".join(report))
+    if not lang:
+        for f in sorted((ROOT / "scripts").glob("books.*.json")):
+            code = f.name.split(".")[1]
+            print(f"\nOur books changed? Then also: py -X utf8 scripts\\export_books.py --lang {code}   (see CLAUDE.md)")
 
 
 if __name__ == "__main__":

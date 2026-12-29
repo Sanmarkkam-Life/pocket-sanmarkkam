@@ -2,27 +2,24 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense } from "react";
 import BookMeaning from "@/components/BookMeaning";
 import BookNotice from "@/components/BookNotice";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
-import { BOOK_LANG, editionLabel, useI18n } from "@/lib/i18n";
-import { catalogBook, loadBook, sectionHref } from "@/lib/data";
+import { editionLabel, useI18n } from "@/lib/i18n";
+import { useBook, useBooks } from "@/lib/books";
+import { sectionHref } from "@/lib/data";
 
 function BookContents() {
   const id = useSearchParams().get("b");
-  const book = catalogBook(id);
+  const books = useBooks();
+  const book = books.book(id);
   const i18n = useI18n();
   const { t } = i18n;
-  const [offline, setOffline] = useState<"idle" | "saving" | "saved" | "failed">("idle");
 
   // Opening the contents starts the download, so the whole book is on the phone before the first page.
-  useEffect(() => {
-    if (!book) return;
-    setOffline("saving");
-    loadBook(book.id).then(() => setOffline("saved")).catch(() => setOffline("failed"));
-  }, [book]);
+  const { data, failed } = useBook(id);
 
   if (!book) {
     return (
@@ -33,13 +30,14 @@ function BookContents() {
     );
   }
   const many = book.toc.length > 1;
+  const textLang = books.textLang(book.id);
 
   return (
     <>
-      <Header title={<span lang={BOOK_LANG}>{book.short}</span>} back="/books" sub={editionLabel(i18n, book.edition)} />
+      <Header title={<span lang={textLang}>{book.short}</span>} back="/books" sub={editionLabel(i18n, book.edition)} />
       <main className="mx-auto max-w-2xl px-4 pt-4">
-        <h2 className="text-2xl font-extrabold leading-tight" lang={BOOK_LANG}>{book.title}</h2>
-        <BookMeaning id={book.id} className="mt-1 font-semibold text-muted" />
+        <h2 className="text-2xl font-extrabold leading-tight" lang={textLang}>{book.title}</h2>
+        <BookMeaning id={book.id} titleLang={textLang} className="mt-1 font-semibold text-muted" />
         <p className="font-read text-lg italic text-gold" lang="ta-Latn">{book.romanTitle}</p>
         <p className="font-tamil text-lg text-muted" lang="ta">
           {book.tamilTitle}
@@ -63,13 +61,11 @@ function BookContents() {
           </a>
         </div>
         <p className="mt-2 text-xs text-muted">
-          {offline === "saving" && t("book.saving")}
-          {offline === "saved" && t("book.saved")}
-          {offline === "failed" && t("book.notSaved")}
+          {failed ? t("book.notSaved") : data ? t("book.saved") : t("book.saving")}
         </p>
 
         {book.toc.map((w) => (
-          <section key={w.id} className="mt-6" lang={BOOK_LANG}>
+          <section key={w.id} className="mt-6" lang={textLang}>
             {many && (
               <h3 className="mb-2 font-extrabold">
                 {w.title}
