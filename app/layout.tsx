@@ -11,7 +11,10 @@ import { PrefsProvider, noFlashScript } from "@/lib/prefs";
 // Android app only: Capacitor's local server answers /read with index.html (the home page). Before
 // React starts, move to /read.html, which is the real page in the static export. iOS has its own
 // router for this (ios/App/App/CapacitorView.swift); the website never runs this.
-const androidPathFix = `(function(){var p=location.pathname;if(/Android/.test(navigator.userAgent)&&p!=='/'&&p.indexOf('.')<0){location.replace(p.replace(/\/$/,'')+'.html'+location.search+location.hash);}})();`;
+// Links inside the app do not need it (React changes the page without the server); a reload, a full page load
+// (what Next does when it cannot fetch a page's data) and "back" after one do. No backslash in this text: a
+// template literal drops it, and the script would not parse.
+const androidPathFix = `(function(){var p=location.pathname;if(p.slice(-1)==='/')p=p.slice(0,-1);if(p&&p.indexOf('.')<0&&/Android/.test(navigator.userAgent))location.replace(p+'.html'+location.search+location.hash);})();`;
 
 const nunito = localFont({ src: "./fonts/nunito-latin.woff2", weight: "400 800", variable: "--font-nunito", display: "swap" });
 const notoSansTamil = localFont({ src: "./fonts/noto-sans-tamil.woff2", weight: "400 700", variable: "--font-tamil", display: "swap" });

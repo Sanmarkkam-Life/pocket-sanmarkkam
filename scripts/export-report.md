@@ -20,12 +20,12 @@ Source: `..\04 Publications` (read only). Output: `public\data\`.
 - **The Sacred Letters of Vallalar** (Edition 1.1, December 2026): 4 work(s), 63 sections, 63 passages, 0 tables, 109 glossary entries, 1 intro(s), 366 KB. Without translation: 0, without commentary: 7, without Tamil: 0.
 - **Invitations, Announcements and Sacred Directives** (Edition 1.1, December 2026): 18 work(s), 90 sections, 71 passages, 0 tables, 66 glossary entries, 1 intro(s), 133 KB. Without translation: 0, without commentary: 17, without Tamil: 0.
 - **The Medical and Herbal Writings of Vallalar** (Edition 1.1, December 2026): 3 work(s), 12 sections, 11 passages, 1 tables, 39 glossary entries, 3 intro(s), 104 KB. Without translation: 0, without commentary: 0, without Tamil: 0.
-- **The Justice of King Manu** (Edition 1.1, December 2026): 9 work(s), 63 sections, 63 passages, 0 tables, 106 glossary entries, 1 intro(s), 405 KB. Without translation: 1, without commentary: 63, without Tamil: 0.
-- **Personal Conduct and Daily Discipline** (Edition 1.1, December 2026): 10 work(s), 141 sections, 136 passages, 2 tables, 331 glossary entries, 8 intro(s), 345 KB. Without translation: 1, without commentary: 21, without Tamil: 0.
+- **The Justice of King Manu** (Edition 1.1, December 2026): 9 work(s), 63 sections, 63 passages, 0 tables, 106 glossary entries, 1 intro(s), 405 KB. Without translation: 0, without commentary: 63, without Tamil: 0.
+- **Personal Conduct and Daily Discipline** (Edition 1.1, December 2026): 10 work(s), 141 sections, 136 passages, 2 tables, 331 glossary entries, 8 intro(s), 345 KB. Without translation: 0, without commentary: 21, without Tamil: 0.
 
 Verse of the day book-1 1.1.2: kept, but its new text no longer meets the rule (length, opening words).
 
-Verse-of-the-day pool: 366 passages. Search index: 9287 passages, 9568 KB.
+Verse-of-the-day pool: 366 passages. Search index: 9287 passages, 9570 KB.
 
 Left out on purpose (books.json "excluded"):
 - Arutperunjothi-Akaval-en.docx (August 2026): Superseded by The Hymn of the Vast Grace-Light, Edition 1.0, November 2026.

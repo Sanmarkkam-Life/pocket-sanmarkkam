@@ -23,7 +23,7 @@ function Glossary() {
     <>
       <Header title={t("book.glossary")} back={`/book?b=${meta.id}`} sub={<span lang={textLang(meta.id)}>{meta.title}</span>} />
       <main className="mx-auto max-w-2xl px-4 pb-8">
-        <BookNotice id={meta.id} book={book} editionOnly />
+        <BookNotice id={meta.id} book={book} langOnly />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("book.findWord")} aria-label={t("book.findWord")} className="mt-4 w-full rounded-full border border-line bg-card px-4 py-2 text-ink outline-none focus:border-gold" />
         <dl className="mt-4 divide-y divide-line" lang={book?.lang ?? DEFAULT_LANG}>
           {items.map((g, i) => (

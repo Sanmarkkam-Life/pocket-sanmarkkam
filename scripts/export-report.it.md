@@ -58,10 +58,10 @@ Source: `I:\My Drive\Sanmarkkam Life Italia\04 Publications` (read only). Output
     - capitals set word by word (not on the web page): Introduzione
 - **Inviti, annunci e direttive sacre** (Edition 0.9, December 2026): 18 work(s), 90 sections, 71 passages, 0 tables, 66 glossary entries, 1 intro(s), 138 KB. Without translation: 0, without commentary: 17, without Tamil: 0.
   - Our book: 71 passages (Edition 1.1, December 2026). Same passages, same Tamil.
-- **La giustizia di re Manu** (Edition 0.9, December 2026): 9 work(s), 63 sections, 63 passages, 0 tables, 106 glossary entries, 1 intro(s), 414 KB. Without translation: 1, without commentary: 63, without Tamil: 0.
+- **La giustizia di re Manu** (Edition 0.9, December 2026): 9 work(s), 63 sections, 63 passages, 0 tables, 106 glossary entries, 1 intro(s), 414 KB. Without translation: 0, without commentary: 63, without Tamil: 0.
   - Our book: 63 passages (Edition 1.1, December 2026). Same passages, same Tamil.
     - capitals set word by word (not on the web page): Introduzione
-- **Le regole di Vallalar per la pratica quotidiana** (Edition 0.9, December 2026): 10 work(s), 141 sections, 136 passages, 2 tables, 335 glossary entries, 8 intro(s), 363 KB. Without translation: 1, without commentary: 21, without Tamil: 0.
+- **Le regole di Vallalar per la pratica quotidiana** (Edition 0.9, December 2026): 10 work(s), 141 sections, 136 passages, 2 tables, 335 glossary entries, 8 intro(s), 363 KB. Without translation: 0, without commentary: 21, without Tamil: 0.
   - Our book: 136 passages (Edition 1.1, December 2026). Differences:
     - 3.8.1: translation has 3 paragraph(s) in our book, 2 in the translation
     - 3.11.1: the Tamil differs (92% the same; - ours, + the translation): + மாலைநேரினும் மாது பிரிவளே. - தனிப்பாடல் திரட்டு
@@ -69,4 +69,4 @@ Source: `I:\My Drive\Sanmarkkam Life Italia\04 Publications` (read only). Output
 
 Shown from our books, with a note: The Medical and Herbal Writings of Vallalar.
 
-Verse-of-the-day pool: 366 passages. Search index: 9287 passages, 9815 KB.
+Verse-of-the-day pool: 366 passages. Search index: 9287 passages, 9817 KB.

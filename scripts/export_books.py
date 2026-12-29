@@ -74,6 +74,7 @@ class Words:
         self.songs, self.book = re.compile(rf"{w['songs']}$", re.I), re.compile(rf"{w['book']} [IVX]+$", re.I)
         self.songs_title = f"{w['songsTitle']}, {w['book'].capitalize()}" if "songsTitle" in w else "Songs of Grace, Book"
         self.not_translit = re.compile(rf"^({w['notTranslit']})")
+        self.reader_note = re.compile(rf"^\[?({w['note']})\s*[:–—-]", re.I)
 
 
 WORDS = Words()
@@ -182,6 +183,38 @@ def body_items(doc):
         elif el.tag == f"{W}sdt":  # content controls (e.g. a table of contents)
             for p in el.iter(f"{W}p"):
                 yield ("p", p)
+
+
+def opens_passage(items, i):
+    """Does the next passage begin after paragraph i, with nothing but plain paragraphs between them?"""
+    for kind, el in items[i + 1:]:
+        if kind == "tbl" or para_style(el).startswith("Heading"):
+            return False
+        runs = para_runs(el)
+        text = plain(runs)
+        if not text:
+            continue
+        if WORDS.label.match(text):
+            return False
+        if is_tamil_para(text) or (re.fullmatch(r"\d{1,4}[a-z]?\.?", text) and all_bold(runs)):
+            return True
+    return False
+
+
+# the letters only a transliteration has (á, è, ñ and the like are in translations too)
+ROMAN_TAMIL = re.compile(r"[āīūēōṅṭṇṉṟḷḻṛṣśḍḥṃ]", re.I)
+
+
+def unlabelled_translations(book):
+    """Tamil and translation line by line, without the label TRANSLATION (King Manu, "What Sin Have I Done?"):
+    the italic line under each Tamil line was taken for a transliteration. The passage keeps its place and id."""
+    for work in book.works:
+        for section in work["sections"]:
+            for p in section["blocks"]:
+                if p["type"] == "passage" and not p["translation"] and not p["commentary"] \
+                        and len(p["translit"]) == len(p["tamil"]) > 1 \
+                        and sum(bool(ROMAN_TAMIL.search(x)) for x in p["translit"]) * 4 < len(p["translit"]):
+                    p["translation"], p["translit"] = p["translit"], []
 
 
 def table_rows(tbl):
@@ -338,7 +371,8 @@ def parse(meta, path):
         passage = section["blocks"][-1]
         field = None
 
-    for kind, el in body_items(doc):
+    items = list(body_items(doc))
+    for at, (kind, el) in enumerate(items):
         if state == "end":
             break
         if kind == "tbl":
@@ -434,6 +468,14 @@ def parse(meta, path):
             new_passage(text.rstrip("."))
             continue
 
+        # a note for the reader belongs to the passage after it, so that a link to the passage shows it too; between
+        # two passages it would otherwise end up in the commentary before it, and be hidden with it
+        if (passage is None or passage["translation"] or passage["commentary"]) \
+                and WORDS.reader_note.match(text) and opens_passage(items, at):
+            new_passage()
+            passage["note"].append(to_html(runs))
+            continue
+
         label = WORDS.label.match(text)
         if label:
             if passage is None:
@@ -480,6 +522,11 @@ def parse(meta, path):
             passage["note"].append(line)
             continue
         if passage is not None and not passage["translation"] and not passage["commentary"]:
+            if passage["tamil"] and not passage["translit"] and text[0] in "\"“«":
+                # his words quoted in an introduction: Tamil, then the translation in quotation marks, no label
+                passage["translation"].append(line)
+                passage, field = None, None
+                continue
             passage["note"].append(line)
             continue
 
@@ -487,6 +534,7 @@ def parse(meta, path):
         section["blocks"].append({"type": "para", "html": line})
         passage, field = None, None
 
+    unlabelled_translations(book)
     return book
 
 

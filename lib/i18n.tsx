@@ -124,14 +124,14 @@ export function useI18n() {
   return ctx;
 }
 
-/** Below 1.0 a book is still being reviewed; only translations are shown before that. */
-export const isReview = (edition: string) => /^Edition 0\./.test(edition);
-
-/** "Edition 1.1, December 2026" (as the book files say it), in the reader's language. */
+/**
+ * "Edition 1.1, December 2026" (as the book files say it), in the reader's language. Below 1.0 (a translation
+ * still being reviewed) nothing: that is said on the web page of the book, not in the app (user, 29 Dec 2026).
+ */
 export function editionLabel({ t, date }: I18n, edition: string, withDate = true): string {
   const m = edition.match(/^Edition ([\d.]+)(?:, (\w+) (\d{4}))?/);
   if (!m) return edition;
-  if (isReview(edition) && !withDate) return t("books.editionReview", { n: m[1] });
+  if (m[1].startsWith("0.")) return "";
   const month = m[2] ? new Date(`${m[2]} 15, ${m[3]} 12:00`) : null;
   if (!withDate || !month || Number.isNaN(month.getTime())) return t("books.edition", { n: m[1] });
   return t("books.editionDate", { n: m[1], date: date(month, { month: "long", year: "numeric" }) });

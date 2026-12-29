@@ -62,7 +62,6 @@
   "books.prose": "The prose: his teachings, petitions, letters, commands and notes.",
   "books.edition": "Edition {n}",
   "books.editionDate": "Edition {n}, {date}",
-  "books.editionReview": "Edition {n}, review draft",
   "books.verses.one": "{n} verse",
   "books.verses.other": "{n} verses",
   "books.passages.one": "{n} passage",

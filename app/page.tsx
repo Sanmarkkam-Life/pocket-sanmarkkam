@@ -6,7 +6,6 @@ import Icon from "@/components/Icon";
 import { useI18n } from "@/lib/i18n";
 import { useBooks, useDaily } from "@/lib/books";
 import { passageHref, sectionTitle, verseOfTheDay } from "@/lib/data";
-import EditionMark from "@/components/EditionMark";
 import { usePrefs } from "@/lib/prefs";
 import { shareText } from "@/lib/share";
 import { shareBase } from "@/lib/native";
@@ -87,7 +86,6 @@ export default function Home() {
               )}
               <blockquote className="reading font-read text-[1.15em] leading-relaxed" lang={verseLang}>“{verse.translation}”</blockquote>
               <p className="mt-3 text-sm text-muted">{t("home.author")}, <span lang={verseLang}>{verse.ref}</span></p>
-              {verseLang !== DEFAULT_LANG && <EditionMark edition={book(verse.book)?.edition} />}
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 <button onClick={share} className="btn-gold">
                   <Icon name="share" className="h-4 w-4" /> {t("home.share")}

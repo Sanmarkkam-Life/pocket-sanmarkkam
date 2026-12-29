@@ -42,7 +42,8 @@ py -X utf8 scripts\export_books.py --lang it --allow-review
 - Our own books changed too? Run `py -X utf8 scripts\export_books.py` first, then the command above. Outside the Drive folder it finds `04 Publications` on `I:`; otherwise `--pubs <folder>`.
 - Headings printed in capitals get their normal letters from the book's web page (`<book>\web\*page.html`), otherwise from the book's own text; the report lists the second kind.
 - Perupadesam comes from `11 Scaling Kit\10 Test files\publish 0.9\` for now; see `sourceNote` in `books.it.json`.
-- The mark "Edizione 0.9, bozza di revisione" follows the edition line in the Word file and goes away at 1.0. At that point also change `settings.aboutText` in `it.json`, which explains the 0.9 editions.
+- "Edizione 0.9" and "bozza di revisione" stand only on the web pages of the books, never in the app (user, 29 Dec 2026). The data keeps the edition; `editionLabel` returns nothing below 1.0.
+- **A note for the reader before a passage** must be its own paragraph and begin with "Note:" or "Editor's note:" (Italian: "Nota:", "Nota del curatore:"), if a verse or section stands before it. Without that word the exporter cannot tell it from the end of the commentary. Directly under a section heading the word is not needed.
 - A book without a translation (Maruthuva, no approved Italian edition) is shown from our own books with the note `book.notTranslated`. When it is approved, add it to `books.it.json`.
 - **A new language:** `scripts/books.<code>.json` with its own words (copy the Italian one), the command with `--lang <code>`, and `locales/<code>.json`. No code change.
 - In the code: pages take titles from `useBooks()` and texts from `useBook`, `useDaily`, `useSearchIndex` (`lib/books.tsx`), never from `lib/data.ts`. Only the reader's language is loaded; a missing translated file falls back to our own. The recordings on `/audio` belong to our own books and keep their titles.

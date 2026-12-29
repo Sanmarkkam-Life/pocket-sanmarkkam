@@ -49,7 +49,7 @@ export default function Books() {
                           {b.tamilTitle}
                         </div>
                         <div className="mt-1 text-xs text-muted">
-                          {editionLabel(i18n, b.edition, false)} · {tn(c === "Thiru Arutpa" ? "books.verses" : "books.passages", b.passages)}
+                          {[editionLabel(i18n, b.edition, false), tn(c === "Thiru Arutpa" ? "books.verses" : "books.passages", b.passages)].filter(Boolean).join(" · ")}
                         </div>
                       </div>
                       <Icon name="next" className="h-5 w-5 shrink-0 text-muted" />
