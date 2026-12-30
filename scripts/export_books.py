@@ -651,6 +651,20 @@ def compare(ours, theirs):
     return out, moved
 
 
+# Never the verse of the day: they need the book around them (recipes, conception, a list of names, an address).
+NOT_FOR_THE_DAY = {
+    ("upadesa-kurippugal", "1.32.2"),
+    ("upadesa-kurippugal", "1.33.2"),
+    ("upadesa-kurippugal", "1.14.4"),
+    ("upadesa-kurippugal", "1.15.3"),
+    ("upadesa-kurippugal", "1.17.9"),
+    ("upadesa-kurippugal", "1.9.2"),
+    ("personal-conduct", "4.11.1"),
+    ("azhaippugal", "4.6.1"),
+    ("azhaippugal", "11.9.1"),
+}
+
+
 def main():
     global WORDS, CASING
     ap = argparse.ArgumentParser(description="Word files of the books -> public/data (see the top of this file)")
@@ -740,9 +754,9 @@ def main():
                         verse = {"lang": lang, **verse}
                     if tr and b["tamil"]:
                         readable[(meta["id"], b["id"])] = verse
-                    if (b["tamil"] and (120 if prose else 60) <= len(tr) <= 420 and b.get("commentary")
+                    if ((meta["id"], b["id"]) not in NOT_FOR_THE_DAY and (b["tamil"] and (120 if prose else 60) <= len(tr) <= 420 and b.get("commentary")
                                 and stands_alone(tr) and not (prose and first) and "[" not in tr
-                                and not re.search(r"Tiruchitrambalam|Thiru Chitrambalam|Sivamayam|^Part |Commentary on", tr)):
+                                and not re.search(r"Tiruchitrambalam|Thiru Chitrambalam|Sivamayam|^Part |Commentary on", tr))):
                         daily.append(verse)
 
         report.append(f"- **{meta['title']}** ({data['edition']}): {len(book.works)} work(s), "
