@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "books": [
   {
    "lang": "it",
@@ -1459,7 +1459,7 @@
    "romanTitle": "Aintham Thirumurai",
    "page": "https://sanmarkkamlife.org/it/canti-della-grazia-libro-cinque/",
    "edition": "Edition 0.9, December 2026",
-   "passages": 916,
+   "passages": 914,
    "hasIntro": true,
    "glossary": 73,
    "toc": [
@@ -1563,7 +1563,7 @@
        "title": "La corona di strofe della compassione",
        "translit": "Karuṇai Mālai",
        "tamil": "கருணை மாலை",
-       "count": 32
+       "count": 30
       },
       {
        "id": "13",

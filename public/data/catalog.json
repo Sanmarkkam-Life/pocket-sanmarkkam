@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "books": [
   {
    "id": "agaval",
@@ -1453,7 +1453,7 @@
    "romanTitle": "Aintham Thirumurai",
    "page": "https://sanmarkkamlife.org/songs-of-grace-book-five/",
    "edition": "Edition 1.1, December 2026",
-   "passages": 916,
+   "passages": 914,
    "hasIntro": true,
    "glossary": 73,
    "toc": [
@@ -1557,7 +1557,7 @@
        "title": "Garland of Grace",
        "translit": "Karuṇai Mālai",
        "tamil": "கருணை மாலை",
-       "count": 32
+       "count": 30
       },
       {
        "id": "13",
